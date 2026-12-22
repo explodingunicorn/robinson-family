@@ -1,5 +1,7 @@
 # The Robinson Family
 
+The [Robinson and McMeel branch](https://explodingunicorn.github.io/robinson-family/#robinson) connects Thomas to his paternal grandparents. [Jim’s profile](https://explodingunicorn.github.io/robinson-family/#jim) pairs his [2012 obituary](https://www.newcomeralbany.com/obituaries/james-robinson-1) with [his brother’s 2024 obituary](https://www.tributearchive.com/obituaries/34179490/john-harry-robinson).
+
 [A Christmas gift for Mom and Dad](https://explodingunicorn.github.io/robinson-family/)
 
 Choose a branch or expand the whole chart. Select a name to see relatives and evidence. The People tab searches birth names and places. The [Norway collection](https://explodingunicorn.github.io/robinson-family/#norway) pairs parish and emigration scans with index entries. The print view includes a separate sheet on Isak and Hanna’s families.
