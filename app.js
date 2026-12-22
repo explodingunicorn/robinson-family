@@ -6,19 +6,19 @@ const levels=Math.max(...all.map(generation));
 const label=p=>p.name+(p.maiden?' · née '+p.maiden:'');
 const first=p=>p.name.split(' ')[0];
 const initials=p=>first(p)[0]+p.name.split(' ').at(-1)[0];
-const role=p=>({2:'Dad',3:'Mom',4:'Father',5:'Mother',6:'Biological father',7:'Mother',M:'Dad'})[p.n]||(p.n%2?'Mother':'Father');
+const role=p=>p.likely?(p.n%2?'Likely mother':'Likely father'):({2:'Dad',3:'Mom',4:'Father',5:'Mother',6:'Biological father',7:'Mother',M:'Dad'})[p.n]||(p.n%2?'Mother':'Father');
 const relation=p=>people[p.child]?first(people[p.child])+'’s '+role(p).toLowerCase():role(p);
 const trail=p=>people[p.child]?[...trail(people[p.child]),p]:[p];
 const count=p=>p.parents.reduce((sum,k)=>sum+1+count(people[k]),0);
 const ext=s=>s.url?'<a class="external" href="'+s.url+'" target="_blank" rel="noopener">Open '+(s.type==='Census'?'full census sheet':'source')+' ↗</a>':'';
 const norwegian=[24,25,26,27,48,49,50,51,52,53,54,55];
-const note=p=>norwegian.includes(p.n)?'Norwegian records':p.n==='M'?'Family account':p.n>=166?'Published genealogy':generation(p)>=4?'Compiled records':p.n===3?'Family account':'Family & records';
+const note=p=>p.likely?'Likely parent · Census evidence':norwegian.includes(p.n)?'Norwegian records':p.n==='M'?'Family account':p.n>=166?'Published genealogy':generation(p)>=4?'Compiled records':p.n===3?'Family account':'Family & records';
 const summary=all.length+' people · '+levels+' generations · '+scans.length+' scanned pages';
 $('#stats').textContent=summary;
 
 const paths=[
  ['All branches',[]],['Hyde & Durfee',[2,5,10,20,41,83,167,334,668,1336,2672,5344]],
- ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9]]
+ ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9,18,19]]
 ];
 let selected=0;
 function node(p,depth,path){
@@ -73,6 +73,7 @@ const chapters=[
  ['1814','From Newport to Easton','wagon','Rebecca and Jordan married in Newport. Their family later traveled by wagon to Washington County, New York.'],
  ['1910','A name in the birth index','birth','Mabel’s entry gives a day in March and the same birthplace as Thomas and Jewel.'],
  ['1912','The crossing','hem','Hanna and eight-year-old Astrid left for New York aboard Hellig Olav.'],
+ ['1950','One flight of stairs','jim50','Jim was six when the census taker visited. The neighbors downstairs shared his mother’s maiden name.'],
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
  ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.'],
  ['1963','Two Troy weddings','james63','Judy and Marty married in February. Jim and Brenda followed in October.'],
@@ -86,9 +87,9 @@ $('#filter').onchange=()=>{
 };
 function search(){
  const q=$('#search').value.trim().toLowerCase();
- const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
+ const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice Robinson Alice McMeel':p.n===19?'Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
- '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
+ '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
 $('#search').oninput=search;
 const relative=(p,how)=>'<button class="relative" data-id="'+p.n+'"><span>'+p.name+'</span><small>'+how+' <b>›</b></small></button>';
@@ -107,7 +108,8 @@ function profile(p){
 function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
  (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.'+(s.type==='Marriage index'?' The heading and entry are shown together. Open the source for the complete page.':'')+'</small>':'')+
- '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(s.type==='Marriage index'?'<h3>The other Troy wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
+ (s.key==='jim50'?'<h3>Line 13 · Where were Alice’s parents born?</h3><div class="scan"><button aria-pressed="false" aria-label="Zoom Alice’s answers"><img src="records/alice-answer.jpg" alt="Father, Scotland. Mother, U.S."></button></div>':'')+
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -151,6 +153,7 @@ function route(){
   library();
  }
  if(location.hash==='#robinson')forest(paths.findIndex(([,ids])=>ids.includes(8)));
+ if(location.hash==='#tenth')inspect(sources.jim50);
  if(location.hash==='#jim')inspect(people[4]);
  if(location.hash==='#dorothy')inspect(people[15]);
  if(location.hash==='#judy')inspect(sources.judith63);
@@ -167,7 +170,7 @@ window.addEventListener('popstate',route);
 route();
 document.querySelectorAll('dialog').forEach(d=>{
  d.addEventListener('close',()=>{
-   if(['#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
+   if(['#tenth','#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
   });
   d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{
@@ -184,7 +187,7 @@ $('#openMap').onclick=()=>{
  $('.mapframe').scrollTo(0,0);
 };
 $('.mapframe button').onclick=e=>magnify(e.currentTarget,e);
-const order=all.filter(p=>!norwegian.includes(p.n)).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
+const order=all.filter(p=>!norwegian.includes(p.n)&&!p.likely).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
 function printGroup(ids,title){
  return '<article><h2>'+title+'</h2>'+ids.map(n=>{
   const p=people[n];
@@ -193,6 +196,12 @@ function printGroup(ids,title){
 }
 $('#paper').innerHTML=printGroup(order.slice(0,14),'The families of Thomas & Jewel')+
  '<div class="printscans"><figure><img src="records/hyde.jpg" alt=""><figcaption>Brenda on line 22, below Herbert. Troy, 1950, district 72-6, sheet 13.</figcaption></figure><figure><img src="records/slick1.jpg" alt=""><img src="records/slick2.jpg" alt=""><figcaption>Dorothy and Judith in Troy, 1950, district 72-64, sheets 4–5.</figcaption></figure></div>'+
+ '<article class="printpage weddings"><h2>One flight of stairs on Tenth Street</h2><p>In April 1950, the census taker climbed to the third floor and found Harry and Alice Robinson with their sons John, twelve, and James, six. One floor below lived a couple with the surname that both sons’ obituaries would later give for their mother.</p>'+
+ printGroup([18,19],'Alyce’s likely parents')+
+ '<h3>Two households, one building</h3><figure><img src="records/jim50.jpg" alt=""><figcaption>Troy, 1950 · District 72-42, sheet 6. The McMeels start on line 8 and the Robinsons on line 12.</figcaption></figure>'+
+ '<figure><img src="records/alice-answer.jpg" alt=""><figcaption>The circle beside Alice’s line 13 leads to these answers. Her father was born in Scotland and her mother in the United States.</figcaption></figure>'+
+ '<figure><img src="records/mc40.jpg" alt=""><figcaption>Troy, 1940 · District 42-91, sheet 7B. John and Margaret lived in the same building ten years earlier. Their birthplaces match Alice’s answers. Neither census explicitly calls her their daughter.</figcaption></figure>'+
+ '<h3>October 16, 1908 · A likely marriage</h3><figure><img src="records/john08.jpg" alt=""><figcaption>John J. McMeel · Troy · HOFF · certificate 28926</figcaption></figure><figure><img src="records/margaret08.jpg" alt=""><figcaption>Margaret Hoffman · Troy · MCME · contrast increased for readability</figcaption></figure><p>U.S. National Archives · New York State Marriage Index via Reclaim The Records</p></article>'+
  '<article class="printpage weddings"><h2>Two weddings in Troy</h2><p>In 1963, two couples from our family appeared on four different pages of the state marriage index. Find Troy in each strip, then follow the line to the right. The four letters are the start of the other person’s surname. The final number is the one both spouses share. These extracts pair each entry with its page heading.</p>'+
  '<h3>February 16, 1963 · Judy and Marty</h3><figure><img src="records/judith63.jpg" alt=""><figcaption>Judith A. Slick · page 2261 · GILB · certificate 4730</figcaption></figure><figure><img src="records/martin63.jpg" alt=""><figcaption>Martin Gilbert · page 884 · SLIC · certificate 4730</figcaption></figure>'+
  '<h3>October 28, 1963 · Jim and Brenda</h3><figure><img src="records/james63.jpg" alt=""><figcaption>James J. Robinson · page 1991 · HYDE · certificate 58215</figcaption></figure><figure><img src="records/brenda63.jpg" alt=""><figcaption>Brenda M. Hyde · page 1036 · ROBI · certificate 58215</figcaption></figure>'+
