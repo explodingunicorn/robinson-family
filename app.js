@@ -11,20 +11,21 @@ const relation=p=>people[p.child]?first(people[p.child])+'’s '+role(p).toLower
 const trail=p=>people[p.child]?[...trail(people[p.child]),p]:[p];
 const count=p=>p.parents.reduce((sum,k)=>sum+1+count(people[k]),0);
 const ext=s=>s.url?'<a class="external" href="'+s.url+'" target="_blank" rel="noopener">Open '+(s.type==='Census'?'full census sheet':'source')+' ↗</a>':'';
-const note=p=>p.n==='M'?'Family account':p.n>=166?'Published genealogy':generation(p)>=4?'Compiled records':p.n===3?'Family account':'Family & records';
+const norwegian=[24,25,26,27,48,49,50,51,52,53,54,55];
+const note=p=>norwegian.includes(p.n)?'Norwegian records':p.n==='M'?'Family account':p.n>=166?'Published genealogy':generation(p)>=4?'Compiled records':p.n===3?'Family account':'Family & records';
 const summary=all.length+' people · '+levels+' generations · '+scans.length+' scanned pages';
 $('#stats').textContent=summary;
 
 const paths=[
  ['All branches',[]],['Hyde & Durfee',[2,5,10,20,41,83,167,334,668,1336,2672,5344]],
- ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12]]
+ ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]]
 ];
 let selected=0;
 function node(p,depth,path){
  const root=depth===0;
  const open=path.length?path.includes(p.n):depth<2;
  const more=count(p);
- const end=p.n===4||p.n==='M'?'':p.dates;
+ const end=p.n==='M'?'':p.dates;
  return '<li><div class="node '+(root?'root':'')+'">'+
  '<button class="identity" data-id="'+p.n+'">'+
  (root?'<span class="seal" aria-hidden="true">'+initials(p)+'</span>':'')+
@@ -61,25 +62,30 @@ function recordCard(s,title=s.title,caption=s.credit){
 $('.features').innerHTML='<div class="tools"><h2>Stories in the records</h2><a href="#records">All records →</a></div><div class="collection">'+
  recordCard(sources.slick2,'The girl on the next page','How four familiar names helped identify Judy in Troy in 1950.')+
  recordCard(sources.wagon,'A wedding on July Fourth','A family’s journey from Rhode Island to a farm in New York.')+
- recordCard(sources.norway,'Two lines that lead to Norway','The parents of a pilot who helped build a local airport.')+'</div>';
+ recordCard(sources.hem,'A ticket for two','Hanna and Astrid leave Brevik to join Isak in New York.')+'</div>';
 function library(){
  const choice=$('#filter').value;
- const visible=records.filter(s=>choice==='all'||choice===s.type||(choice==='scan'&&s.image)||(choice==='other'&&['Obituary','Biography','Birth index'].includes(s.type)));
+ const visible=records.filter(s=>choice==='all'||choice===s.type||(choice==='scan'&&s.image)||(choice==='norwegian'&&['Norwegian index','Parish register','Emigration'].includes(s.type))||(choice==='other'&&['Obituary','Biography','Birth index','Burial index'].includes(s.type)));
  $('#library').innerHTML=visible.sort((a,b)=>Number(!!b.image)-Number(!!a.image)).map(s=>recordCard(s)).join('');
 }
 const chapters=[
  ['1710','A will in Portsmouth','will','A will printed two centuries later helps distinguish the first two men named Thomas Durfee.'],
  ['1814','From Newport to Easton','wagon','Rebecca and Jordan married in Newport. Their family later traveled by wagon to Washington County, New York.'],
  ['1910','A name in the birth index','birth','Mabel’s entry gives a day in March and the same birthplace as Thomas and Jewel.'],
+ ['1912','The crossing','hem','Hanna and eight-year-old Astrid left for New York aboard Hellig Olav.'],
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
- ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.']
+ ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.'],
+ ['2012–13','Jim and Brenda','saratoga','Their shared site at Saratoga National Cemetery helped identify Jim among two veterans of the same name.']
 ];
 $('#timeline').innerHTML='<h2>Through the years</h2><div class="epochs">'+chapters.map(([year,title,key,body])=>
  '<button data-doc="'+key+'"><span>'+year+'</span><strong>'+title+'</strong><small>'+body+'</small></button>').join('')+'</div>';
-$('#filter').onchange=library;
+$('#filter').onchange=()=>{
+ history.replaceState(null,'',$('#filter').value==='norwegian'?'#norway':'#records');
+ library();
+};
 function search(){
  const q=$('#search').value.trim().toLowerCase();
- const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith':p.n===4?'Jim':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
+ const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith':p.n===4?'Jim James J. Robinson Sr.':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
  '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
@@ -99,8 +105,8 @@ function profile(p){
 }
 function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
- (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the full page.</small>':'')+
- '<p>'+s.note+'</p>'+ext(s)+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
+ (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.</small>':'')+
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -129,14 +135,18 @@ document.addEventListener('click',e=>{
  else if(b.matches('.scan button'))magnify(b,e);
 });
 function route(){
- const id=['#directory','#records','#troy'].includes(location.hash)?location.hash:'#family';
+ const id=location.hash==='#norway'?'#records':['#directory','#records','#troy'].includes(location.hash)?location.hash:'#family';
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  document.querySelectorAll('main section').forEach(s=>s.hidden='#'+s.id!==id);
  document.querySelectorAll('nav a').forEach(a=>{
    if(a.hash===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
  if(id==='#directory')search();
- if(id==='#records')library();
+ if(id==='#records'){
+  $('#filter').value=location.hash==='#norway'?'norwegian':'all';
+  library();
+ }
+ if(location.hash==='#jim')inspect(people[4]);
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -148,7 +158,10 @@ document.querySelectorAll('header a,.features a').forEach(a=>a.onclick=e=>{
 window.addEventListener('popstate',route);
 route();
 document.querySelectorAll('dialog').forEach(d=>{
- d.querySelector('.close').onclick=()=>d.close();
+ d.addEventListener('close',()=>{
+   if(location.hash==='#jim'&&!d.open)history.replaceState(null,'','#family');
+  });
+  d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{
    if(e.target!==d)return;
    const r=d.getBoundingClientRect();
@@ -163,7 +176,7 @@ $('#openMap').onclick=()=>{
  $('.mapframe').scrollTo(0,0);
 };
 $('.mapframe button').onclick=e=>magnify(e.currentTarget,e);
-const order=all.sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
+const order=all.filter(p=>!norwegian.includes(p.n)).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
 function printGroup(ids,title){
  return '<article><h2>'+title+'</h2>'+ids.map(n=>{
   const p=people[n];
@@ -172,5 +185,8 @@ function printGroup(ids,title){
 }
 $('#paper').innerHTML=printGroup(order.slice(0,12),'The families of Thomas & Jewel')+
  '<div class="printscans"><figure><img src="records/hyde.jpg" alt=""><figcaption>Brenda on line 22, below Herbert. Troy, 1950, district 72-6, sheet 13.</figcaption></figure><figure><img src="records/slick1.jpg" alt=""><img src="records/slick2.jpg" alt=""><figcaption>Dorothy starts the household, Judith ends it. Troy, 1950, district 72-64, sheets 4–5.</figcaption></figure></div>'+
+ '<div class="printpage">'+printGroup(norwegian.slice(0,4),'The families of Isak and Hanna')+
+ printGroup(norwegian.slice(4),'Their grandparents in Norway')+
+ '<div class="voyage"><h2>Two crossings, three years apart</h2><figure><img src="records/iem.jpg" alt=""><figcaption>March 12, 1909 · The second line records Isak, a married baker bound for New York. His November 10 birthday matches the Porsgrunn register.</figcaption></figure><figure><img src="records/hem.jpg" alt=""><figcaption>May 17, 1912 · Hanna and Astrid are together on lines 8 and 9. At the far right, “til manden” means “to join her husband.” The next year Rolf was born in the Bronx.</figcaption></figure><p>National Archives of Norway · Oslo police emigration registers 27, page 47, and 30, page 81.</p></div></div>'+
  '<div class="printpage">'+printGroup(order.slice(12,24),'Hyde, Davenport, Brewer & Roberson')+
  printGroup(order.slice(24),'The Rhode Island line')+'<p>Older links follow compiled sources, including William F. Reed’s Durfee genealogy. Explore the scans and evidence at explodingunicorn.github.io/robinson-family/</p></div>';

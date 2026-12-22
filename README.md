@@ -2,7 +2,7 @@
 
 [A Christmas gift for Mom and Dad](https://explodingunicorn.github.io/robinson-family/)
 
-Choose a branch or expand the whole chart. Select a name to see relatives and evidence. The People tab searches birth names and places. Records includes census extracts, book pages, a birth index and outside sources.
+Choose a branch or expand the whole chart. Select a name to see relatives and evidence. The People tab searches birth names and places. The [Norway collection](https://explodingunicorn.github.io/robinson-family/#norway) pairs parish and emigration scans with index entries. The print view includes a separate sheet on Isak and Hanna’s families.
 
 ## Maintaining the archive
 
@@ -13,6 +13,9 @@ Dates and links from shared FamilySearch profiles and the two volumes of William
 This project and its history are public. Keep private notes, unverified leads, and personal documents out of the repository. GitHub Pages serves the root of the main branch.
 
 ## Credits
+
+- [Digitalarkivet, National Archives of Norway](https://www.digitalarkivet.no/en/). Each Norwegian extract links to the source page and its transcription. The English notes describe disagreements with the handwriting.
+- [Interment.net, VA burial data](https://www.interment.net/united-states/new-york/saratoga-county/saratoga/saratoga-national-cemetery/transcription/349.php?page=203) for Saratoga National Cemetery.
 
 - [U.S. National Archives, 1950 census](https://1950census.archives.gov/). The viewer includes selected household rows and links to the original pages.
 - [New York State Birth Index, 1910](https://archive.org/details/New_York_State_Birth_Index_1910/page/n265/mode/1up), digitized by Reclaim The Records.

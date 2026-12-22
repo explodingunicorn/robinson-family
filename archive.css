@@ -63,13 +63,13 @@
 .chain button{color:#53614a;text-decoration:underline;text-underline-offset:3px;line-height:1.8}
 .scan{margin:20px 0 0;max-height:49dvh;overflow:auto;border-radius:6px;background:#e8dfca}
 .scan button,.scan img{width:100%;display:block;cursor:zoom-in}
-.scan [aria-pressed=true]{width:max(170%,1350px)}
+.scan [aria-pressed=true]{width:max(210%,1850px)}
 .scan [aria-pressed=true] img{cursor:zoom-out}
 .printscans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
 .printscans img{display:block;width:100%;margin-bottom:6px}
 .printscans figcaption{font-size:11px;line-height:1.35}
 .guide{font-size:13px;color:var(--muted);margin:-8px 0 16px}
-.epochs{display:grid;grid-template-columns:repeat(5,1fr);margin:15px 0 40px;gap:0}
+.epochs{display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px;margin:15px 0 40px;column-gap:0}
 .epochs button{display:flex;flex-direction:column;text-align:left}
 .epochs button>span{color:var(--wine);font-size:15px;font-weight:600;margin-bottom:10px}
 .epochs strong{padding:19px 12px 0 0;border-top:1px solid var(--line);position:relative;width:100%;font-size:22px}
@@ -157,4 +157,7 @@
  .printpage .printrow{padding:4px 0;font-size:10px;line-height:1.15}
  .printpage .printrow strong{font-size:14px}
  .printpage p{font-size:12px;line-height:1.3}
+ .voyage figure{margin:10px 0 16px;break-inside:avoid}
+ .voyage img{display:block;width:100%}
+ .voyage figcaption{font-size:12px;line-height:1.4;margin-top:4px}
 }
