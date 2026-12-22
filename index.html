@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf7ee">
+<title>The Robinson Family • Christmas 2026</title>
+<link rel="icon" href="assets/wreath.webp">
+<link rel="stylesheet" href="style.css">
+<script src="family.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="tree" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.3"/><rect x="2" y="16" width="6" height="6" rx="1.3"/><rect x="16" y="16" width="6" height="6" rx="1.3"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 3.5a4 4 0 0 1 0 7.3M18 14q4 1 4 6"/></symbol>
+ <symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5m-12 9H2V8h20v9h-4M6 14h12v7H6zm12-3h1"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22C7 17 1 13 1 7.8 1 1 9 0 12 6c3-6 11-5 11 1.8C23 13 17 17 12 22Z"/></symbol>
+</svg>
+<header>
+ <a class="brand" href="#family"><span class="seal" aria-hidden="true">R</span>Family Archive</a>
+ <nav aria-label="Explore the archive">
+  <a href="#family"><svg><use href="#tree"/></svg>Family Tree</a>
+  <a href="#directory"><svg><use href="#people"/></svg>People</a>
+  <a href="#troy"><svg><use href="#place"/></svg>Our Hometown</a>
+ </nav>
+ <button class="letter"><svg><use href="#mail"/></svg>Christmas Letter</button>
+</header>
+<main>
+ <div class="hero">
+  <div class="eyebrow"><i></i>Christmas 2026<i></i></div>
+  <h1>The Robinson Family</h1>
+  <div class="script">Troy, New York</div>
+ </div>
+ <section id="family" aria-label="Family tree">
+  <div class="branches"></div>
+  <div class="treefoot"><span>Choose a name to explore their story</span><button id="printTree"><svg><use href="#print"/></svg>Print tree</button></div>
+ </section>
+ <section id="directory" hidden aria-label="People">
+  <div class="tools"><h2>Family members</h2><input id="search" type="search" placeholder="Search by name" aria-label="Search by name"></div>
+  <div class="results"></div>
+ </section>
+ <section id="troy" hidden aria-label="Our hometown">
+  <article>
+   <div class="eyebrow">December 23, 1823</div>
+   <h2>A Christmas story from Troy</h2>
+   <p>Two days before Christmas, readers of the <em>Troy Sentinel</em> opened their newspaper to find a poem with no author’s name. It began, “’Twas the night before Christmas…”</p>
+   <p>That was the first time <em>A Visit from St. Nicholas</em> appeared in print. A century and a half later, the same city on the Hudson would welcome two March babies, Thomas and Jewel.</p>
+   <p>What was Christmas like on your street in Troy, Mom and Dad?</p>
+   <a href="https://nysl.nysed.gov/nysnp/history" target="_blank" rel="noopener">New York State Library ↗</a>
+  </article>
+  <figure>
+   <button id="openMap" aria-label="Enlarge the 1881 map of Troy"><img src="assets/troy-1881.jpg" alt="Bird’s-eye view of Troy along the Hudson River in 1881"><span>＋ Explore map</span></button>
+   <figcaption>Beck &amp; Pauli, <em>Troy, N.Y.</em>, 1881. <a href="https://www.loc.gov/item/75694855/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division ↗</a></figcaption>
+  </figure>
+ </section>
+ <noscript>Please enable JavaScript to explore the family tree.</noscript>
+</main>
+<footer><span>Made with <svg aria-label="love"><use href="#heart"/></svg> for Mom &amp; Dad</span></footer>
+<dialog id="detail" aria-labelledby="name">
+ <button class="close" aria-label="Close profile"><svg><use href="#close"/></svg></button><div id="profile"></div>
+</dialog>
+<dialog id="letter" aria-labelledby="dear">
+ <button class="close" aria-label="Close letter"><svg><use href="#close"/></svg></button>
+ <div class="eyebrow"><i></i>Christmas 2026<i></i></div>
+ <h2 class="script" id="dear">Dear Mom &amp; Dad,</h2>
+ <p>I love that if you turn the calendar to March, you can find both of your birthdays just nine days apart. And if you go back to the very beginning of each of your stories, you end up in the same place. Troy, New York.</p>
+ <p>I made this tree for you because I want to know the people behind these names the way you remember them. Who told the funniest stories? Whose kitchen did everyone end up in? What did you look forward to most on Christmas morning?</p>
+ <p>My favorite part of this gift will be sitting down with you and hearing the answers.</p>
+ <p>Thank you for giving me a place in this family. I love you both.</p>
+ <div class="script sign">Merry Christmas <svg><use href="#heart"/></svg></div>
+</dialog>
+<dialog id="map" aria-label="Map of Troy in 1881">
+ <button class="close" aria-label="Close map"><svg><use href="#close"/></svg></button>
+ <div class="mapframe"><button aria-label="Toggle full size" aria-pressed="false"><img src="assets/troy-1881.jpg" alt="Troy in 1881, by Beck and Pauli"></button></div>
+</dialog>
+</body>
+</html>
