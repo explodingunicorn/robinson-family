@@ -2,15 +2,21 @@
 
 [A Christmas gift for Mom and Dad](https://explodingunicorn.github.io/robinson-family/)
 
-This two-generation tree is based on family recollections. Select a name for family connections and a question to ask over Christmas. The People tab also searches maiden names.
+Choose a branch or expand the whole chart. Select a name to see relatives and evidence. The People tab searches birth names and places. Records includes census extracts, book pages, a birth index and outside sources.
 
 ## Maintaining the archive
 
-Open [index.html](index.html) in a browser. The site needs no server, analytics or build step. Edit [family.js](family.js) for names, dates, relationships and stories. Update the family details in the letter and hometown text in [index.html](index.html) as needed. The chart is designed for two branches and five grandparents.
+Open [index.html](index.html) in a browser. The site needs no server, analytics or build step. Edit [archive.js](archive.js) for names, dates, evidence and stories. Thomas and Jewel are numbered 2 and 3. Double a number for the father and add one to the doubled number for the mother. Marty has a separate key so both fathers appear. The branch shortcuts, highlights and print layout are in [app.js](app.js).
+
+Dates and links from shared FamilySearch profiles and the two volumes of William F. Reed’s genealogy are secondary evidence. The numbered entries in the book allow readers to follow the same family between volumes. Original documents take priority when dates conflict. The archive identifies known discrepancies on each profile. The Rolf–Jewel link is family testimony.
 
 This project and its history are public. Keep private notes, unverified leads, and personal documents out of the repository. GitHub Pages serves the root of the main branch.
 
 ## Credits
+
+- [U.S. National Archives, 1950 census](https://1950census.archives.gov/). The viewer includes selected household rows and links to the original pages.
+- [New York State Birth Index, 1910](https://archive.org/details/New_York_State_Birth_Index_1910/page/n265/mode/1up), digitized by Reclaim The Records.
+- William F. Reed, The Descendants of Thomas Durfee of Portsmouth, R.I., [volume I](https://archive.org/details/descendantsoftho03reed), 1902, and [volume II](https://archive.org/details/descendantsoftho04reed), 1905. Scans via Internet Archive.
 
 - The winter scene and wreath are AI-generated illustrations. The scene is an imagined view of Troy.
 - Beck & Pauli, [Troy, N.Y. 1881](https://www.loc.gov/item/75694855/), Library of Congress, Geography and Map Division.

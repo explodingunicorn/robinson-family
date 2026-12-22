@@ -9,7 +9,8 @@
 <title>The Robinson Family • Christmas 2026</title>
 <link rel="icon" href="assets/wreath.webp">
 <link rel="stylesheet" href="style.css">
-<script src="family.js" defer></script>
+<link rel="stylesheet" href="archive.css">
+<script src="archive.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -27,7 +28,8 @@
  <nav aria-label="Explore the archive">
   <a href="#family"><svg><use href="#tree"/></svg>Family Tree</a>
   <a href="#directory"><svg><use href="#people"/></svg>People</a>
-  <a href="#troy"><svg><use href="#place"/></svg>Our Hometown</a>
+  <a href="#records"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg>Records</a>
+  <a href="#troy"><svg><use href="#place"/></svg>Troy</a>
  </nav>
  <button class="letter"><svg><use href="#mail"/></svg>Christmas Letter</button>
 </header>
@@ -38,11 +40,22 @@
   <div class="script">Troy, New York</div>
  </div>
  <section id="family" aria-label="Family tree">
-  <div class="branches"></div>
-  <div class="treefoot"><span>Choose a name to explore their story</span><button id="printTree"><svg><use href="#print"/></svg>Print tree</button></div>
+  <div class="overview"><div><h2>Our family tree</h2><div id="stats"></div></div><div class="actions"><button id="expand">Expand all</button><button id="printTree"><svg><use href="#print"/></svg>Print tree</button></div></div>
+  <div id="routes" aria-label="Choose a family line"></div>
+  <p class="guide">Select a name for its records. Use the arrows to trace earlier generations. The oldest lines follow published genealogies.</p>
+  <div id="forest"></div>
+  <p class="method">The generations are counted from Thomas and Jewel. Earlier branches follow published family histories and indexed records. Select a name to see the evidence and any disagreements.</p>
+  <div class="features"></div>
+  <div id="paper"></div>
+ </section>
+ <section id="records" hidden aria-label="Records">
+  <div id="timeline"></div>
+  <div class="tools"><h2>Family records</h2><select id="filter" aria-label="Filter records"><option value="all">All records</option><option value="scan">Original pages</option><option value="Census">Census</option><option value="Family history">Family history</option><option value="Compiled profile">Compiled profiles</option><option value="other">Birth, biography &amp; notices</option></select></div>
+  <p class="method">Select a page to enlarge it and meet the people it connects. Census extracts show the relevant rows. The full sheets are linked inside. FamilySearch profiles are collaborative summaries. Their underlying records have not all been verified.</p>
+  <div id="library"></div>
  </section>
  <section id="directory" hidden aria-label="People">
-  <div class="tools"><h2>Family members</h2><input id="search" type="search" placeholder="Search by name" aria-label="Search by name"></div>
+  <div class="tools"><h2>Family members</h2><input id="search" type="search" placeholder="Search names or places" aria-label="Search names or places"></div>
   <div class="results"></div>
  </section>
  <section id="troy" hidden aria-label="Our hometown">
@@ -70,7 +83,8 @@
  <div class="eyebrow"><i></i>Christmas 2026<i></i></div>
  <h2 class="script" id="dear">Dear Mom &amp; Dad,</h2>
  <p>I love that if you turn the calendar to March, you can find both of your birthdays just nine days apart. And if you go back to the very beginning of each of your stories, you end up in the same place. Troy, New York.</p>
- <p>I made this tree for you because I want to know the people behind these names the way you remember them. Who told the funniest stories? Whose kitchen did everyone end up in? What did you look forward to most on Christmas morning?</p>
+ <p>There’s a page from 1950 where Brenda is four years old. Across town in another census book, Judy is four, too. The census taker ran out of room, so you have to turn the page to find her.</p>
+ <p>Seeing your mothers as little girls made me wonder what Christmas was like in their houses, and what each of you remembers about your own. Whose kitchen did everyone end up in? Who told the funniest stories?</p>
  <p>My favorite part of this gift will be sitting down with you and hearing the answers.</p>
  <p>Thank you for giving me a place in this family. I love you both.</p>
  <div class="script sign">Merry Christmas <svg><use href="#heart"/></svg></div>
