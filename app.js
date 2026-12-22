@@ -61,7 +61,7 @@ function recordCard(s,title=s.title,caption=s.credit){
 }
 $('.features').innerHTML='<div class="tools"><h2>Stories in the records</h2><a href="#records">All records →</a></div><div class="collection">'+
  recordCard(sources.slick2,'The girl on the next page','How four familiar names helped identify Judy in Troy in 1950.')+
- recordCard(sources.wagon,'A wedding on July Fourth','A family’s journey from Rhode Island to a farm in New York.')+
+ recordCard(sources.judith63,'Two weddings in Troy','Judy and Marty in February, Jim and Brenda in October of the same year.')+
  recordCard(sources.hem,'A ticket for two','Hanna and Astrid leave Brevik to join Isak in New York.')+'</div>';
 function library(){
  const choice=$('#filter').value;
@@ -75,6 +75,7 @@ const chapters=[
  ['1912','The crossing','hem','Hanna and eight-year-old Astrid left for New York aboard Hellig Olav.'],
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
  ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.'],
+ ['1963','Two Troy weddings','james63','Judy and Marty married in February. Jim and Brenda followed in October.'],
  ['2012–13','Jim and Brenda','saratoga','Their shared site at Saratoga National Cemetery helped identify Jim among two veterans of the same name.']
 ];
 $('#timeline').innerHTML='<h2>Through the years</h2><div class="epochs">'+chapters.map(([year,title,key,body])=>
@@ -85,7 +86,7 @@ $('#filter').onchange=()=>{
 };
 function search(){
  const q=$('#search').value.trim().toLowerCase();
- const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith':p.n===4?'Jim James J. Robinson Sr.':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
+ const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
  '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
@@ -105,8 +106,8 @@ function profile(p){
 }
 function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
- (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.</small>':'')+
- '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
+ (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.'+(s.type==='Marriage index'?' The heading and entry are shown together. Open the source for the complete page.':'')+'</small>':'')+
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>Matching page</h3>'+cite(sources[s.pair]):'')+(s.type==='Marriage index'?'<h3>The other Troy wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -147,6 +148,9 @@ function route(){
   library();
  }
  if(location.hash==='#jim')inspect(people[4]);
+ if(location.hash==='#dorothy')inspect(people[15]);
+ if(location.hash==='#judy')inspect(sources.judith63);
+ if(location.hash==='#wedding')inspect(sources.james63);
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -159,7 +163,7 @@ window.addEventListener('popstate',route);
 route();
 document.querySelectorAll('dialog').forEach(d=>{
  d.addEventListener('close',()=>{
-   if(location.hash==='#jim'&&!d.open)history.replaceState(null,'','#family');
+   if(['#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
   });
   d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{
@@ -184,7 +188,11 @@ function printGroup(ids,title){
  }).join('')+'</article>';
 }
 $('#paper').innerHTML=printGroup(order.slice(0,12),'The families of Thomas & Jewel')+
- '<div class="printscans"><figure><img src="records/hyde.jpg" alt=""><figcaption>Brenda on line 22, below Herbert. Troy, 1950, district 72-6, sheet 13.</figcaption></figure><figure><img src="records/slick1.jpg" alt=""><img src="records/slick2.jpg" alt=""><figcaption>Dorothy starts the household, Judith ends it. Troy, 1950, district 72-64, sheets 4–5.</figcaption></figure></div>'+
+ '<div class="printscans"><figure><img src="records/hyde.jpg" alt=""><figcaption>Brenda on line 22, below Herbert. Troy, 1950, district 72-6, sheet 13.</figcaption></figure><figure><img src="records/slick1.jpg" alt=""><img src="records/slick2.jpg" alt=""><figcaption>Dorothy and Judith in Troy, 1950, district 72-64, sheets 4–5.</figcaption></figure></div>'+
+ '<article class="printpage weddings"><h2>Two weddings in Troy</h2><p>In 1963, two couples from our family appeared on four different pages of the state marriage index. Find Troy in each strip, then follow the line to the right. The four letters are the start of the other person’s surname. The final number is the one both spouses share. These extracts pair each entry with its page heading.</p>'+
+ '<h3>February 16, 1963 · Judy and Marty</h3><figure><img src="records/judith63.jpg" alt=""><figcaption>Judith A. Slick · page 2261 · GILB · certificate 4730</figcaption></figure><figure><img src="records/martin63.jpg" alt=""><figcaption>Martin Gilbert · page 884 · SLIC · certificate 4730</figcaption></figure>'+
+ '<h3>October 28, 1963 · Jim and Brenda</h3><figure><img src="records/james63.jpg" alt=""><figcaption>James J. Robinson · page 1991 · HYDE · certificate 58215</figcaption></figure><figure><img src="records/brenda63.jpg" alt=""><figcaption>Brenda M. Hyde · page 1036 · ROBI · certificate 58215</figcaption></figure>'+
+ '<p>New York State Marriage Index, 1963 · Scans courtesy of Reclaim The Records via Internet Archive.</p></article>'+
  '<div class="printpage">'+printGroup(norwegian.slice(0,4),'The families of Isak and Hanna')+
  printGroup(norwegian.slice(4),'Their grandparents in Norway')+
  '<div class="voyage"><h2>Two crossings, three years apart</h2><figure><img src="records/iem.jpg" alt=""><figcaption>March 12, 1909 · The second line records Isak, a married baker bound for New York. His November 10 birthday matches the Porsgrunn register.</figcaption></figure><figure><img src="records/hem.jpg" alt=""><figcaption>May 17, 1912 · Hanna and Astrid are together on lines 8 and 9. At the far right, “til manden” means “to join her husband.” The next year Rolf was born in the Bronx.</figcaption></figure><p>National Archives of Norway · Oslo police emigration registers 27, page 47, and 30, page 81.</p></div></div>'+

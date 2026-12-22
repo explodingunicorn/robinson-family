@@ -41,6 +41,8 @@
 .features a,.external,.back{font-size:14px;font-weight:600;color:var(--wine);text-underline-offset:4px}
 .collection,#library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .record{text-align:left;overflow:hidden;background:#fffdf8;border:1px solid #dbceb6;border-radius:9px;display:flex;flex-direction:column}
+.record img[src$="63.jpg"]{object-fit:contain;background:#eee8de}
+.scan img[src$="martin63.jpg"],.weddings img[src$="martin63.jpg"]{filter:brightness(.72) contrast(2.85)}
 .record img{width:100%;height:148px;object-fit:cover;object-position:50% 32%;border-bottom:1px solid #dbceb6}
 .record .text{display:block;padding:18px 20px 22px}
 .kicker{display:block;font:650 11px DM,sans-serif;text-transform:uppercase;color:var(--wine);letter-spacing:.15em;margin-bottom:6px}
@@ -151,12 +153,17 @@
  main section,#forest,.overview,#routes,.features,.method,footer{display:none!important}
  #family,#paper{display:block!important;width:100%}
  #paper h2{font-size:27px;margin:19px 0 10px}
- .printrow{display:grid;align-items:center;grid-template-columns:1.45fr 1fr 1.3fr 1.2fr;gap:7px;font-size:11px;padding:7px 0;border-top:1px solid #ddd3bb;break-inside:avoid}
+ .printrow{display:grid;align-items:center;grid-template-columns:1.45fr 1fr 1.3fr 1.2fr;gap:7px;font-size:11px;padding:5px 0;border-top:1px solid #ddd3bb;break-inside:avoid}
  .printrow strong{font-size:16px}
  .printpage{break-before:page}
  .printpage .printrow{padding:4px 0;font-size:10px;line-height:1.15}
  .printpage .printrow strong{font-size:14px}
  .printpage p{font-size:12px;line-height:1.3}
+ .weddings h3{font:600 23px/1.1 Georgia,serif;margin:32px 0 16px}
+ .weddings figure{margin:0 0 18px}
+ .weddings img{display:block;width:100%}
+ .weddings figcaption{font-size:13px;margin-top:5px}
+ .weddings p:first-of-type{font-size:15px;line-height:1.45}
  .voyage figure{margin:10px 0 16px;break-inside:avoid}
  .voyage img{display:block;width:100%}
  .voyage figcaption{font-size:12px;line-height:1.4;margin-top:4px}

@@ -18,6 +18,7 @@ This project and its history are public. Keep private notes, unverified leads, a
 - [Interment.net, VA burial data](https://www.interment.net/united-states/new-york/saratoga-county/saratoga/saratoga-national-cemetery/transcription/349.php?page=203) for Saratoga National Cemetery.
 
 - [U.S. National Archives, 1950 census](https://1950census.archives.gov/). The viewer includes selected household rows and links to the original pages.
+- [New York State Marriage Index, 1963](https://archive.org/details/New_York_State_Marriage_Index_1963), pages 884, 1036, 1991 and 2261, digitized by Reclaim The Records.
 - [New York State Birth Index, 1910](https://archive.org/details/New_York_State_Birth_Index_1910/page/n265/mode/1up), digitized by Reclaim The Records.
 - William F. Reed, The Descendants of Thomas Durfee of Portsmouth, R.I., [volume I](https://archive.org/details/descendantsoftho03reed), 1902, and [volume II](https://archive.org/details/descendantsoftho04reed), 1905. Scans via Internet Archive.
 
