@@ -4,7 +4,8 @@ const monogram = p => '<span aria-hidden="true" class="seal">'+p.name.split(' ')
 function card(id, large=false) {
   const p = family[id];
   return '<button class="person '+(large?'large':'')+'" data-id="'+id+'">'+monogram(p)+
-    '<span class="info"><strong>'+p.name+'</strong><small>'+(large?p.born:p.role)+'</small></span></button>';
+    '<span class="info"><strong>'+p.name+'</strong><small>'+(large?p.born:p.role)+'</small>'+
+    (large?'<span class="print-note">'+(p.maiden?'née '+p.maiden+' · ':'')+'Troy, NY</span>':'')+'</span></button>';
 }
 function branch(id) {
   const p = family[id];
