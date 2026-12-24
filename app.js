@@ -6,19 +6,19 @@ const levels=Math.max(...all.map(generation));
 const label=p=>p.name+(p.maiden?' · née '+p.maiden:'');
 const first=p=>p.name.split(' ')[0];
 const initials=p=>first(p)[0]+p.name.split(' ').at(-1)[0];
-const role=p=>p.likely?(p.n==='MM'||p.n%2?'Likely mother':'Likely father'):({2:'Dad',3:'Mom',4:'Father',5:'Mother',6:'Biological father',7:'Mother',M:'Dad'})[p.n]||(p.n%2?'Mother':'Father');
+const role=p=>p.possible?'Possible father':p.likely?(p.n==='MM'||p.n%2?'Likely mother':'Likely father'):({2:'Dad',3:'Mom',4:'Father',5:'Mother',6:'Biological father',7:'Mother',M:'Dad'})[p.n]||(p.n%2?'Mother':'Father');
 const relation=p=>people[p.child]?first(people[p.child])+'’s '+role(p).toLowerCase():role(p);
 const trail=p=>people[p.child]?[...trail(people[p.child]),p]:[p];
 const count=p=>p.parents.reduce((sum,k)=>sum+1+count(people[k]),0);
 const ext=s=>s.url?'<a class="external" href="'+s.url+'" target="_blank" rel="noopener">Open '+(s.type==='Census'?'full census sheet':'source')+' ↗</a>':'';
 const norwegian=[24,25,26,27,48,49,50,51,52,53,54,55];
-const note=p=>p.likely?'Likely parent · Census evidence':p.n===18?'Census evidence':norwegian.includes(p.n)?'Norwegian records':p.n==='M'?'Family & records':p.n>=166?'Published genealogy':generation(p)>=4?'Compiled records':p.n===3?'Family account':'Family & records';
+const note=p=>p.possible?'Possible father · Directory evidence':p.likely?'Likely parent · Census evidence':p.n===18?'Census evidence':norwegian.includes(p.n)?'Norwegian records':p.n==='M'?'Family & records':p.n>=166?'Published genealogy':generation(p)>=4?'Compiled records':p.n===3?'Family account':'Family & records';
 const summary=all.length+' people · '+levels+' generations · '+scans.length+' scanned pages';
 $('#stats').textContent=summary;
 
 const paths=[
  ['All branches',[]],['Hyde & Durfee',[2,5,10,20,41,83,167,334,668,1336,2672,5344]],
- ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9,16,17,18,19]],['Gilbert',[3,'M','MF','MM']]
+ ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,14,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9,16,17,18,19]],['Gilbert',[3,'M','MF','MM']]
 ];
 let selected=0;
 function node(p,depth,path){
@@ -75,6 +75,7 @@ const chapters=[
  ['1912','The crossing','hem','Hanna and eight-year-old Astrid left for New York aboard Hellig Olav.'],
  ['1920','Alice at five','mc20','The census lists a little girl in Troy whose father and both paternal grandparents were born in Scotland.'],
  ['1930','From Henry to Harry','robinson30','A father and son on Ninth Street shared a name. Two city directories show how both came to be listed as Harry.'],
+ ['1947','Upstairs on Eighth Street','slick47','Two entries in the Troy directory link Maxwell and Dorothy to the building where Judy grew up.'],
  ['1947','A brick worker on Hill Street','gilbert47','A line in the city directory helps us find six-year-old Martin on the next census page.'],
  ['1950','One flight of stairs','jim50','Jim was six when the census taker visited. The neighbors downstairs shared his mother’s maiden name.'],
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
@@ -93,7 +94,7 @@ function search(){
  const q=$('#search').value.trim().toLowerCase();
  const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert Martin J. Gilbert Martin J Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===17?'Mary M. Dorgan Mary Dorgan':p.n===16?'Harry Robinson Sr. Henry Robinson Harry J. Robinson Sr.':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
- '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
+ '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.possible||p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
 $('#search').oninput=search;
 const relative=(p,how)=>'<button class="relative" data-id="'+p.n+'"><span>'+p.name+'</span><small>'+how+' <b>›</b></small></button>';
@@ -113,7 +114,7 @@ function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
  (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.'+(s.type==='Marriage index'?' The heading and entry are shown together. Open the source for the complete page.':'')+'</small>':'')+
  (s.key==='jim50'?'<h3>Line 13 · Where were Alice’s parents born?</h3><div class="scan"><button aria-pressed="false" aria-label="Zoom Alice’s answers"><img src="records/alice-answer.jpg" alt="Father, Scotland. Mother, U.S."></button></div>':'')+
- '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['robinson30','robinson32','robinson47'].includes(s.key)?'<h3>Follow the addresses</h3>'+['robinson30','robinson32','robinson47','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['robinson30','robinson32','robinson47'].includes(s.key)?'<h3>Follow the addresses</h3>'+['robinson30','robinson32','robinson47','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['slick47','eighth47'].includes(s.key)?'<h3>At number 456 in 1950</h3>'+cite(sources.slick1):s.key==='slick1'?'<h3>Three years earlier</h3>'+cite(sources.slick47):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>'+(['slick47','eighth47','slick1','slick2'].includes(s.key)?'Related profiles':'In this record')+'</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.possible?relation(p):p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -163,6 +164,7 @@ function route(){
  if(location.hash==='#tenth')inspect(sources.jim50);
  if(location.hash==='#marty'){forest(paths.findIndex(([,ids])=>ids.includes('M')));inspect(people.M)}
  if(location.hash==='#jim')inspect(people[4]);
+ if(location.hash==='#slick'){forest(paths.findIndex(([,ids])=>ids.includes(14)));inspect(people[14])}
  if(location.hash==='#dorothy')inspect(people[15]);
  if(location.hash==='#judy')inspect(sources.judith63);
  if(location.hash==='#wedding')inspect(sources.james63);
@@ -178,7 +180,7 @@ window.addEventListener('popstate',route);
 route();
 document.querySelectorAll('dialog').forEach(d=>{
  d.addEventListener('close',()=>{
-   if(['#ninth','#stmarys','#scotland','#tenth','#marty','#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
+   if(['#ninth','#stmarys','#scotland','#tenth','#marty','#jim','#slick','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
   });
   d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{
@@ -195,7 +197,7 @@ $('#openMap').onclick=()=>{
  $('.mapframe').scrollTo(0,0);
 };
 $('.mapframe button').onclick=e=>magnify(e.currentTarget,e);
-const order=all.filter(p=>p.child!=='M'&&!norwegian.includes(p.n)&&![16,17,18,19].includes(p.n)).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
+const order=all.filter(p=>p.child!=='M'&&!norwegian.includes(p.n)&&![14,16,17,18,19].includes(p.n)).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
 function printGroup(ids,title){
  return '<article><h2>'+title+'</h2>'+ids.map(n=>{
   const p=people[n];
@@ -204,6 +206,13 @@ function printGroup(ids,title){
 }
 $('#paper').innerHTML=printGroup(order.slice(0,14),'The families of Thomas & Jewel')+
  '<div class="printscans"><figure><img src="records/hyde.jpg" alt=""><figcaption>Brenda on line 22, below Herbert. Troy, 1950, district 72-6, sheet 13.</figcaption></figure><figure><img src="records/slick1.jpg" alt=""><img src="records/slick2.jpg" alt=""><figcaption>Dorothy and Judith in Troy, 1950, district 72-64, sheets 4–5.</figcaption></figure></div>'+
+ '<article class="printpage weddings"><h2>Judy’s home on Eighth Street</h2><p>Judy was four when the census taker visited her family in Troy. The 1947 city directory tells us who lived in her building three years earlier.</p>'+
+ printGroup([14,15],'The Slick family')+
+ '<h3>Two ways to find the same home</h3><figure><img src="records/slick47.jpg" style="width:68%" alt=""><figcaption>Page 305 · The alphabetical listing pairs Maxwell with Dorothy at 456 Eighth Street.</figcaption></figure>'+
+ '<figure><img src="records/eighth47.jpg" style="width:39%" alt=""><figcaption>Page 463 · The street listing puts Maxwell Slick and Charles Wishart in the same building.</figcaption></figure>'+
+ '<h3>Upstairs in 1950</h3><figure><img src="records/slick1.jpg" alt=""><figcaption>District 72-64, sheet 4, line 27 · Dorothy was separated. The full page lists Charles Wishart downstairs.</figcaption></figure>'+
+ '<figure><img src="records/slick2.jpg" alt=""><figcaption>Sheet 5, lines 1–4 · Judith is the last child. Maxwell on line 3 is her five-year-old brother.</figcaption></figure>'+
+ '<p>The address connects Dorothy to the adult Maxwell Slick. He is a possible father for Judy. Neither the directory nor the census names her father.</p></article>'+
  '<article class="printpage weddings"><h2>Marty and the family on Hill Street</h2><p>Jewel knows Marty as her dad. Her parents’ wedding appears in the Troy marriage index under Martin Gilbert and Judith A. Slick. A little boy on Hill Street is our best match for Marty thirteen years earlier.</p>'+
  printGroup(['MF','MM'],'Marty’s likely parents')+
  '<h3>One line in the 1947 directory</h3><figure><img style="width:63%" src="records/gilbert47.jpg" alt=""><figcaption>Under Gilbert on page 143, Oscar’s line names Emma and gives his trade and their address.</figcaption></figure>'+

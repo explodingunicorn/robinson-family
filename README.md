@@ -1,5 +1,7 @@
 # The Robinson Family
 
+[Judy’s branch](https://explodingunicorn.github.io/robinson-family/#slick) connects two entries for 456 Eighth Street in 1947 to Dorothy’s household in 1950. Maxwell Slick is Judy’s possible father.
+
 [Marty’s branch](https://explodingunicorn.github.io/robinson-family/#marty) follows a Hill Street directory entry across two 1950 census pages. Oscar and Emma are his likely parents.
 
 The [Robinson and McMeel branch](https://explodingunicorn.github.io/robinson-family/#robinson) connects Thomas to his paternal grandparents. [Tenth Street in 1950](https://explodingunicorn.github.io/robinson-family/#tenth) shows Jim and Jack with their parents. [The 1920 and 1930 census excerpts](https://explodingunicorn.github.io/robinson-family/#scotland) show Alice as John McMeel’s daughter and trace three birthplaces to Scotland. Margaret is recorded as John’s wife and is Alice’s likely mother. Hoffman remains a proposed birth surname. [Jim’s profile](https://explodingunicorn.github.io/robinson-family/#jim) pairs his [2012 obituary](https://www.newcomeralbany.com/obituaries/james-robinson-1) with [his brother’s 2024 obituary](https://www.tributearchive.com/obituaries/34179490/john-harry-robinson).
