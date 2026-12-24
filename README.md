@@ -1,5 +1,7 @@
 # The Robinson Family
 
+[Judy’s siblings](https://explodingunicorn.github.io/robinson-family/#siblings) brings together the 1950 household, two Slick weddings four weeks apart, Patrick’s obituary and the family’s recollections. Siblings appear in the family story and search results, outside the ancestor count.
+
 [Judy’s branch](https://explodingunicorn.github.io/robinson-family/#slick) connects two entries for 456 Eighth Street in 1947 to Dorothy’s household in 1950. Maxwell Slick is Judy’s possible father.
 
 [Dorothy’s profile](https://explodingunicorn.github.io/robinson-family/#dorothy) follows her from Slick to Bloomfield, the later surname the family remembers. The 1954 marriage index and a [family obituary](https://johnj.sanvidgefuneralhome.com/tribute/details/851/Patrick-Bloomfield) suggest Wishart as her maiden name. The Syracuse birth entry is a possible match.
@@ -28,7 +30,7 @@ This project and its history are public. Keep private notes, unverified leads, a
 - [Interment.net, VA burial data](https://www.interment.net/united-states/new-york/saratoga-county/saratoga/saratoga-national-cemetery/transcription/349.php?page=203) for Saratoga National Cemetery.
 
 - [U.S. National Archives, 1950 census](https://1950census.archives.gov/). The viewer includes selected household rows and links to the original pages.
-- [New York State Marriage Index, 1963](https://archive.org/details/New_York_State_Marriage_Index_1963), pages 884, 1036, 1991 and 2261, digitized by Reclaim The Records.
+- [New York State Marriage Index, 1963](https://archive.org/details/New_York_State_Marriage_Index_1963), pages 884, 1036, 1100, 1991, 2260 and 2261, digitized by Reclaim The Records.
 - [New York State Birth Index, 1910](https://archive.org/details/New_York_State_Birth_Index_1910/page/n265/mode/1up), digitized by Reclaim The Records.
 - Reclaim The Records also digitized the 1954 marriage indexes for [brides](https://archive.org/details/New_York_State_Marriage_Index_1954_Brides/page/n1062/mode/1up) and [grooms](https://archive.org/details/New_York_State_Marriage_Index_1954_Grooms/page/n132/mode/1up) and the [1919 New York birth index](https://archive.org/details/New_York_State_Birth_Index_1919/page/n1676/mode/1up).
 - William F. Reed, The Descendants of Thomas Durfee of Portsmouth, R.I., [volume I](https://archive.org/details/descendantsoftho03reed), 1902, and [volume II](https://archive.org/details/descendantsoftho04reed), 1905. Scans via Internet Archive.

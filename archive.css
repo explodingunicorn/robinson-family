@@ -54,6 +54,10 @@
 #detail.wide{width:min(810px,94%)}
 #profile .eyebrow{margin:0 0 10px}
 #profile h3{margin-top:25px}
+.siblings{margin:24px 0;border-block:1px solid var(--line);padding-bottom:6px}
+#profile .siblings h3{color:var(--wine);margin:20px 0 16px}
+.siblings strong{font:600 24px/1.15 var(--serif)}
+#profile .siblings p{margin:7px 0 18px;font-size:16px;line-height:1.55}
 .research{margin:24px 0 0;padding:18px 16px 6px;text-align:left;background:#f1ecdf;border-left:3px solid var(--line)}
 #profile .research h3{margin:0 0 8px;color:var(--wine)}
 .research>strong{display:block;font:650 25px/1.1 var(--serif)}
