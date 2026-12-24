@@ -18,7 +18,7 @@ $('#stats').textContent=summary;
 
 const paths=[
  ['All branches',[]],['Hyde & Durfee',[2,5,10,20,41,83,167,334,668,1336,2672,5344]],
- ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9,18,19]]
+ ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9,16,17,18,19]]
 ];
 let selected=0;
 function node(p,depth,path){
@@ -74,6 +74,7 @@ const chapters=[
  ['1910','A name in the birth index','birth','Mabel’s entry gives a day in March and the same birthplace as Thomas and Jewel.'],
  ['1912','The crossing','hem','Hanna and eight-year-old Astrid left for New York aboard Hellig Olav.'],
  ['1920','Alice at five','mc20','The census lists a little girl in Troy whose father and both paternal grandparents were born in Scotland.'],
+ ['1930','From Henry to Harry','robinson30','A father and son on Ninth Street shared a name. Two city directories show how both came to be listed as Harry.'],
  ['1950','One flight of stairs','jim50','Jim was six when the census taker visited. The neighbors downstairs shared his mother’s maiden name.'],
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
  ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.'],
@@ -89,7 +90,7 @@ $('#filter').onchange=()=>{
 };
 function search(){
  const q=$('#search').value.trim().toLowerCase();
- const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
+ const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===17?'Mary M. Dorgan Mary Dorgan':p.n===16?'Harry Robinson Sr. Henry Robinson Harry J. Robinson Sr.':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
  '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
@@ -111,7 +112,7 @@ function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
  (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.'+(s.type==='Marriage index'?' The heading and entry are shown together. Open the source for the complete page.':'')+'</small>':'')+
  (s.key==='jim50'?'<h3>Line 13 · Where were Alice’s parents born?</h3><div class="scan"><button aria-pressed="false" aria-label="Zoom Alice’s answers"><img src="records/alice-answer.jpg" alt="Father, Scotland. Mother, U.S."></button></div>':'')+
- '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['robinson30','robinson32','robinson47'].includes(s.key)?'<h3>Follow the addresses</h3>'+['robinson30','robinson32','robinson47','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -155,6 +156,7 @@ function route(){
   library();
  }
  if(location.hash==='#robinson')forest(paths.findIndex(([,ids])=>ids.includes(8)));
+ if(location.hash==='#ninth')inspect(sources.robinson30);
  if(location.hash==='#stmarys')inspect(sources.aliceRest);
  if(location.hash==='#scotland')inspect(sources.mc20);
  if(location.hash==='#tenth')inspect(sources.jim50);
@@ -174,7 +176,7 @@ window.addEventListener('popstate',route);
 route();
 document.querySelectorAll('dialog').forEach(d=>{
  d.addEventListener('close',()=>{
-   if(['#stmarys','#scotland','#tenth','#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
+   if(['#ninth','#stmarys','#scotland','#tenth','#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
   });
   d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{
@@ -191,7 +193,7 @@ $('#openMap').onclick=()=>{
  $('.mapframe').scrollTo(0,0);
 };
 $('.mapframe button').onclick=e=>magnify(e.currentTarget,e);
-const order=all.filter(p=>!norwegian.includes(p.n)&&![18,19].includes(p.n)).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
+const order=all.filter(p=>!norwegian.includes(p.n)&&![16,17,18,19].includes(p.n)).sort((a,b)=>generation(a)-generation(b)).map(p=>p.n);
 function printGroup(ids,title){
  return '<article><h2>'+title+'</h2>'+ids.map(n=>{
   const p=people[n];
@@ -200,6 +202,12 @@ function printGroup(ids,title){
 }
 $('#paper').innerHTML=printGroup(order.slice(0,14),'The families of Thomas & Jewel')+
  '<div class="printscans"><figure><img src="records/hyde.jpg" alt=""><figcaption>Brenda on line 22, below Herbert. Troy, 1950, district 72-6, sheet 13.</figcaption></figure><figure><img src="records/slick1.jpg" alt=""><img src="records/slick2.jpg" alt=""><figcaption>Dorothy and Judith in Troy, 1950, district 72-64, sheets 4–5.</figcaption></figure></div>'+
+ '<article class="printpage weddings"><h2>Two Harrys in Troy</h2><p>Jim’s father was Harry J. Robinson. His likely parents turn up in three records that connect Ninth Street to the family’s home on Tenth.</p>'+
+ printGroup([16,17],'The couple on Ninth Street')+
+ '<h3>1930 · Father and son</h3><figure><img src="records/robinson30.jpg" alt=""><figcaption>District 42-86, sheet 18B. Line 79 gives Henry J. Robinson, 37. Mary M. is his wife. Below her is a son, Henry J., 17. Twenty years later Jim’s father was 37.</figcaption></figure>'+
+ '<h3>1932 · One address</h3><figure><img src="records/robinson32.jpg" alt=""><figcaption>Troy directory, page 304. Two entries at 381 Ninth Street, shown together. The younger man appears as Harry. Henry lives with Mary and works as a railroad foreman.</figcaption></figure>'+
+ '<h3>1947 · Two addresses</h3><figure><img src="records/robinson47.jpg" alt=""><figcaption>Troy directory, page 283. Both men now appear as Harry J. The foreman lives with Mary at 5 West Sunnyside. The mechanic lives with Alice at 234 Tenth Street.</figcaption></figure>'+
+ '<p>Mary reported marrying at fifteen. Her age fits the 1912 Troy marriage of Mary M. Dorgan and Harry Robinson in the county index. The state index calls the groom Henry R. A certificate naming the younger man’s parents could settle these questions.</p></article>'+
  '<article class="printpage weddings"><h2>One flight of stairs on Tenth Street</h2><p>In 1950, Jim was six and Jack was twelve. They lived one floor above John and Margaret McMeel. A census taken thirty years earlier tells us how the two households were connected.</p>'+
  printGroup([18,19],'Alyce’s childhood household')+
  '<h3>Two households, one building</h3><figure><img src="records/jim50.jpg" alt=""><figcaption>Troy, 1950 · District 72-42, sheet 6. The McMeels start on line 8 and the Robinsons on line 12.</figcaption></figure>'+
