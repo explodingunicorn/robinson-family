@@ -211,3 +211,27 @@ source('gilbert47','A brick worker on Hill Street','Troy city directory · 1947 
 census('hill50','The clue in a second district','Troy, NY · 72-52, sheet 73, line 6','076670','0015','This faint line gives Martin J. Gilbert, age six, and what looks like 123 Hill. It names no parent. The address led to the fuller household entry in district 72-68. These two entries probably describe the same boy. Contrast has been increased for legibility.');
 sources.hill50.pair=sources.gilbert47.pair='martin50';
 source('martinRest','A likely burial at St. Mary’s','PeopleLegacy · St. Mary’s Cemetery, Troy · Saint Joseph’s Shrine, Plot I','The listing gives Martin J. Gilbert’s birth as September 18, 1943 and death as January 23, 1991, at 47. He would have been six in the 1950 census and nineteen at the wedding. The family thought the dates sounded right. The listing names neither a spouse nor parents, so the identification remains likely.','https://peoplelegacy.com/martin_j__gilbert-2.444Q','','Burial index');
+
+// These records support research leads. They do not create new parent links.
+source('wishart17','Samuel B. Wishart in the 1917 marriage index','New York marriage index · 1917 · image 1724','Look down the Wishart entries to Samuel B., then across to January 11, Troy and 5032. Maude’s entry gives the same details. The county index names the couple together. Neither index names their children.','https://archive.org/details/New_York_State_Marriage_Index_1917/page/n1724/mode/1up','wishart17','Marriage index');
+source('horton17','Maude G. Horton in the same index','New York marriage index · 1917 · image 727','The first strip shows where the Horton entries begin on this page. The second shows Maude G., January 11, Troy and 5032. Both state entries give January 11. The county transcription lists March 8. The reason for the difference is unknown.','https://archive.org/details/New_York_State_Marriage_Index_1917/page/n727/mode/1up','horton17','Marriage index');
+sources.wishart17.pair='horton17';
+sources.horton17.pair='wishart17';
+source('wishartCounty','The county names both spouses','Rensselaer County marriage index · vol. 2 · p. 722 · no. 8,609','Search Wishart in the Troy Irish Genealogy Society transcription. The entries pair Samuel B. Wishart and Maud G. Horton. The county gives March 8, 1917. We need the original marriage record to explain the difference in dates.','https://troyirish.org/genealogy-records/marriages/rensselaer-county-marriage-index-vol-2','','County index');
+source('maude24','Maude G. Wishart on Earl Street','Troy directory · 1924 · p. 337, right column','The mark before Maude G. repeats the surname Wishart. The directory lists her at 274 Earl Street. The middle initial fits the bride in 1917, but the listing gives no husband or children.','https://archive.org/details/troy-ny/Troy%20NY%20-%201924s/page/n176/mode/1up','maude24','City directory');
+source('maude50','Whose mother was Maude?','Troy census · 1950 · 72-64 · sheet 4, lines 24–25','Maude Wishart was 53, widowed and born in Massachusetts. Here “Mother” refers to Charles Wishart, head of the first-floor household. Dorothy Slick headed a separate household upstairs. The census leaves open whether Maude was also Dorothy’s mother.',sources.slick1.url,'maude50','Census');
+source('maude84','A possible match for Maude in 1984','New York State Death Index · file 074457','Maude Wishart, 88, died in Troy on October 3, 1984. Her residence was North Greenbush. Her age fits the woman downstairs in 1950. The index names no children.','https://www.newyorkdeathindex.com/people/maude-wishart-1984-74011','','Death index');
+source('maxwell90','A possible match for Maxwell in Syracuse','New York State Death Index · file 086368','Maxwell K. Slick, 76, died in Syracuse on November 28, 1990. The 1947 Troy directory gives no age or middle initial for the Maxwell who lived with Dorothy. An obituary naming Judy or a record connecting the two addresses could help distinguish them.','https://www.newyorkdeathindex.com/people/maxwell-k-slick-1990-86431','','Death index');
+
+function researchLead(personId,title,text,refs){
+ const p=people[personId];
+ p.lead={title,text,refs};
+ p.refs.push(...refs);
+ for(const key of refs)sources[key].lead=true;
+}
+researchLead(15,'Who were Dorothy’s parents?',
+ 'Samuel B. Wishart and Maude G. Horton are possible parents for Dorothy. They married in Troy in 1917. In 1950 a Maude Wishart lived downstairs from Dorothy. The census calls her the mother of Charles Wishart, the head of that household. We still need a record naming Dorothy as the couple’s daughter.',
+ ['maude50','wishart17','horton17','wishartCounty','maude24','maude84']);
+researchLead(14,'Was this the same Maxwell?',
+ 'A Maxwell K. Slick died in Syracuse in 1990. We haven’t linked him to the man on Eighth Street. Even if they were the same person, we would still need evidence that he was Judy’s father.',
+ ['maxwell90']);

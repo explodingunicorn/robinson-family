@@ -12,6 +12,8 @@ The [Robinson and McMeel branch](https://explodingunicorn.github.io/robinson-fam
 
 Choose a branch or expand the whole chart. Select a name to see relatives and evidence. The People tab searches birth names and places. The [Norway collection](https://explodingunicorn.github.io/robinson-family/#norway) pairs parish and emigration scans with index entries. The print view includes a separate sheet on Isak and Hanna’s families.
 
+[Research leads](https://explodingunicorn.github.io/robinson-family/#leads) groups the 1917 marriage entries for Samuel B. Wishart and Maude G. Horton, the 1924 directory entry, the 1950 household downstairs and two possible death matches. Dorothy’s parents remain open. Identifying the man in Syracuse and confirming Judy’s father require separate evidence.
+
 ## Maintaining the archive
 
 Open [index.html](index.html) in a browser. The site needs no server, analytics or build step. Edit [archive.js](archive.js) for names, dates, evidence and stories. Thomas and Jewel are numbered 2 and 3. Double a number for the father and add one to the doubled number for the mother. Marty and his likely parents use M, MF and MM outside the numbered line so both fathers appear. The branch shortcuts, highlights and print layout are in [app.js](app.js).

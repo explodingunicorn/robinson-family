@@ -37,11 +37,12 @@
 .fold:hover b{color:white;background:var(--wine)}
 .line .fold span{display:none}
 .method{margin:20px 0 27px;max-width:85ch}
+#leadIntro button{font:inherit;font-weight:600;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 .features{margin:34px 0 40px;padding-top:27px;border-top:1px solid #d8cbb1}
 .features a,.external,.back{font-size:14px;font-weight:600;color:var(--wine);text-underline-offset:4px}
 .collection,#library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .record{text-align:left;overflow:hidden;background:#fffdf8;border:1px solid #dbceb6;border-radius:9px;display:flex;flex-direction:column}
-.record img[src$="63.jpg"]{object-fit:contain;background:#eee8de}
+.record img[src$="63.jpg"],.record img[src$="maude50.jpg"],.record img[src$="maude24.jpg"],.record img[src$="wishart17.jpg"],.record img[src$="horton17.jpg"]{object-fit:contain;object-position:center;background:#eee8de}
 .scan img[src$="martin63.jpg"],.weddings img[src$="martin63.jpg"]{filter:brightness(.72) contrast(2.85)}
 .record img{width:100%;height:148px;object-fit:cover;object-position:50% 32%;border-bottom:1px solid #dbceb6}
 .record .text{display:block;padding:18px 20px 22px}
@@ -53,6 +54,13 @@
 #detail.wide{width:min(810px,94%)}
 #profile .eyebrow{margin:0 0 10px}
 #profile h3{margin-top:25px}
+.research{margin:24px 0 0;padding:18px 16px 6px;text-align:left;background:#f1ecdf;border-left:3px solid var(--line)}
+#profile .research h3{margin:0 0 8px;color:var(--wine)}
+.research>strong{display:block;font:650 25px/1.1 var(--serif)}
+#profile .research p{font-size:16px;line-height:1.55;margin:10px 0 14px}
+.research .cite{gap:10px}
+.research .cite img{width:clamp(46px,13vw,74px);height:48px}
+.research .cite span{flex:1;min-width:0;overflow-wrap:anywhere}
 #profile p{font-size:17px;line-height:1.65}
 .relative{text-align:left;gap:6px}
 .relative small{text-align:right}
@@ -156,6 +164,7 @@
  .printrow{display:grid;align-items:center;grid-template-columns:1.45fr 1fr 1.3fr 1.2fr;gap:7px;font-size:11px;padding:5px 0;border-top:1px solid #ddd3bb;break-inside:avoid}
  .printrow strong{font-size:16px}
  .printpage{break-before:page}
+ .indexPair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
  .printpage .printrow{padding:4px 0;font-size:10px;line-height:1.15}
  .printpage .printrow strong{font-size:14px}
  .printpage p{font-size:12px;line-height:1.3}
