@@ -25,7 +25,7 @@ function node(p,depth,path){
  const root=depth===0;
  const open=path.length?path.includes(p.n):depth<2;
  const more=count(p);
- const end=p.dates;
+ const end=p.laterName?'Later '+p.laterName:p.dates;
  return '<li><div class="node '+(root?'root':'')+'">'+
  '<button class="identity" data-id="'+p.n+'">'+
  (root?'<span class="seal" aria-hidden="true">'+initials(p)+'</span>':'')+
@@ -79,6 +79,7 @@ const chapters=[
  ['1947','A brick worker on Hill Street','gilbert47','A line in the city directory helps us find six-year-old Martin on the next census page.'],
  ['1950','One flight of stairs','jim50','Jim was six when the census taker visited. The neighbors downstairs shared his mother’s maiden name.'],
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
+ ['1954','Dorothy becomes a Bloomfield','dorothy54','A wedding indexed under “Dorthy” leads back to the surname downstairs on Eighth Street.'],
  ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.'],
  ['1963','Two Troy weddings','james63','Judy and Marty married in February. Jim and Brenda followed in October.'],
  ['1966','Three records, one address','aliceRest','Sixteen years after the census, Alice’s cemetery entry still gives the same Tenth Street address as John’s and Margaret’s.'],
@@ -92,9 +93,9 @@ $('#filter').onchange=()=>{
 };
 function search(){
  const q=$('#search').value.trim().toLowerCase();
- const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert Martin J. Gilbert Martin J Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===17?'Mary M. Dorgan Mary Dorgan':p.n===16?'Harry Robinson Sr. Henry Robinson Harry J. Robinson Sr.':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
+ const results=all.filter(p=>[p.name,p.laterName,...(p.aliases||[]),p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert Martin J. Gilbert Martin J Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===17?'Mary M. Dorgan Mary Dorgan':p.n===16?'Harry Robinson Sr. Henry Robinson Harry J. Robinson Sr.':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
- '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.possible||p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
+ '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.laterName?'Later '+p.laterName:p.possible||p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
 $('#search').oninput=search;
 const relative=(p,how)=>'<button class="relative" data-id="'+p.n+'"><span>'+p.name+'</span><small>'+how+' <b>›</b></small></button>';
@@ -105,16 +106,20 @@ function profile(p){
  (people[p.child]?relative(people[p.child],'Child'):relative(people[5-p.n],'Spouse'));
  return '<div class="eyebrow">Generation '+generation(p)+' · '+note(p)+'</div>'+
  '<h2 id="name" tabindex="-1">'+p.name+'</h2>'+
- '<div class="vitals">'+[p.maiden?'née '+p.maiden:'',p.dates,p.place].filter(Boolean).join(' · ')+'</div>'+
+ '<div class="vitals">'+[p.laterName?'Later '+p.laterName:'',p.maiden?'née '+p.maiden:'',p.dates,p.place].filter(Boolean).join(' · ')+'</div>'+
  (line.length>1?'<div class="chain">'+line.map(q=>'<button data-id="'+q.n+'">'+first(q)+'</button>').join(' › ')+'</div>':'')+
  '<p>'+p.story+'</p><h3>Family connections</h3>'+kin+
  '<h3>Supporting records</h3>'+p.refs.map(k=>cite(sources[k])).join('');
 }
+const dorothyLinks={
+ dorothy54:['wishartName'],patrick54:['wishartName'],wishartName:['dorothy54','eighth47','wishart19'],
+ wishart19:['wishartName','slick1'],eighth47:['wishartName']
+};
 function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
  (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.'+(s.type==='Marriage index'?' The heading and entry are shown together. Open the source for the complete page.':'')+'</small>':'')+
  (s.key==='jim50'?'<h3>Line 13 · Where were Alice’s parents born?</h3><div class="scan"><button aria-pressed="false" aria-label="Zoom Alice’s answers"><img src="records/alice-answer.jpg" alt="Father, Scotland. Mother, U.S."></button></div>':'')+
- '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['robinson30','robinson32','robinson47'].includes(s.key)?'<h3>Follow the addresses</h3>'+['robinson30','robinson32','robinson47','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['slick47','eighth47'].includes(s.key)?'<h3>At number 456 in 1950</h3>'+cite(sources.slick1):s.key==='slick1'?'<h3>Three years earlier</h3>'+cite(sources.slick47):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>'+(['slick47','eighth47','slick1','slick2'].includes(s.key)?'Related profiles':'In this record')+'</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.possible?relation(p):p.dates||role(p))).join('');
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['robinson30','robinson32','robinson47'].includes(s.key)?'<h3>Follow the addresses</h3>'+['robinson30','robinson32','robinson47','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(['slick47','eighth47'].includes(s.key)?'<h3>At number 456 in 1950</h3>'+cite(sources.slick1):s.key==='slick1'?'<h3>Three years earlier</h3>'+cite(sources.slick47):'')+(dorothyLinks[s.key]?'<h3>Following Dorothy’s names</h3>'+dorothyLinks[s.key].map(key=>cite(sources[key])).join(''):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>'+((dorothyLinks[s.key]||['slick47','slick1','slick2'].includes(s.key))?'Related profiles':'In this record')+'</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.possible?relation(p):p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -165,7 +170,7 @@ function route(){
  if(location.hash==='#marty'){forest(paths.findIndex(([,ids])=>ids.includes('M')));inspect(people.M)}
  if(location.hash==='#jim')inspect(people[4]);
  if(location.hash==='#slick'){forest(paths.findIndex(([,ids])=>ids.includes(14)));inspect(people[14])}
- if(location.hash==='#dorothy')inspect(people[15]);
+ if(location.hash==='#dorothy'){forest(paths.findIndex(([,ids])=>ids.includes(15)));inspect(people[15])}
  if(location.hash==='#judy')inspect(sources.judith63);
  if(location.hash==='#wedding')inspect(sources.james63);
  window.scrollTo(0,0);
@@ -213,6 +218,13 @@ $('#paper').innerHTML=printGroup(order.slice(0,14),'The families of Thomas & Jew
  '<h3>Upstairs in 1950</h3><figure><img src="records/slick1.jpg" alt=""><figcaption>District 72-64, sheet 4, line 27 · Dorothy was separated. The full page lists Charles Wishart downstairs.</figcaption></figure>'+
  '<figure><img src="records/slick2.jpg" alt=""><figcaption>Sheet 5, lines 1–4 · Judith is the last child. Maxwell on line 3 is her five-year-old brother.</figcaption></figure>'+
  '<p>The address connects Dorothy to the adult Maxwell Slick. He is a possible father for Judy. Neither the directory nor the census names her father.</p></article>'+
+ '<article class="printpage weddings"><h2>Dorothy Slick, later Dorothy Bloomfield</h2><p>The family remembers Judy’s mother as Dorothy Bloomfield. Her name in the 1950 census was Dorothy Slick. A pair of New York marriage index entries connects those two names.</p>'+
+ '<h3>March 7, 1954</h3><figure><img src="records/dorothy54.jpg" alt=""><figcaption>Brides, no. 671 · Find SLICK, DORTHY. The letters BLOO begin the groom’s surname.</figcaption></figure>'+
+ '<figure><img src="records/patrick54.jpg" alt=""><figcaption>Grooms, no. 73 · BLOOMFIELD, PATRIC. Both lines give Troy and certificate 7170.</figcaption></figure>'+
+ '<h3>The name downstairs</h3><p>A 2019 obituary published by John J. Sanvidge Funeral Home names the couple as “Patrick Francis and Dorothy Grace Wishart Bloomfield.” Wishart is Dorothy’s likely maiden name.</p>'+
+ '<p>Look back at the building on Eighth Street. Charles Wishart lived downstairs from Dorothy and her children. The census gives no relationship between the two households.</p>'+
+ '<h3>A possible birth in Syracuse</h3><figure><img style="width:66%" src="records/wishart19.jpg" alt=""><figcaption>New York birth index, 1919, p. 1649 · Read the second entry under Wishart.</figcaption></figure>'+
+ '<p>A Dorothy Wishart born on December 29, 1919 would have been 30 in April 1950, just as Judy’s mother was. This index gives no parents. We still need a record tying this child to the woman on Eighth Street.</p></article>'+
  '<article class="printpage weddings"><h2>Marty and the family on Hill Street</h2><p>Jewel knows Marty as her dad. Her parents’ wedding appears in the Troy marriage index under Martin Gilbert and Judith A. Slick. A little boy on Hill Street is our best match for Marty thirteen years earlier.</p>'+
  printGroup(['MF','MM'],'Marty’s likely parents')+
  '<h3>One line in the 1947 directory</h3><figure><img style="width:63%" src="records/gilbert47.jpg" alt=""><figcaption>Under Gilbert on page 143, Oscar’s line names Emma and gives his trade and their address.</figcaption></figure>'+

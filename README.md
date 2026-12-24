@@ -2,6 +2,8 @@
 
 [Judy’s branch](https://explodingunicorn.github.io/robinson-family/#slick) connects two entries for 456 Eighth Street in 1947 to Dorothy’s household in 1950. Maxwell Slick is Judy’s possible father.
 
+[Dorothy’s profile](https://explodingunicorn.github.io/robinson-family/#dorothy) follows her from Slick to Bloomfield, the later surname the family remembers. The 1954 marriage index and a [family obituary](https://johnj.sanvidgefuneralhome.com/tribute/details/851/Patrick-Bloomfield) suggest Wishart as her maiden name. The Syracuse birth entry is a possible match.
+
 [Marty’s branch](https://explodingunicorn.github.io/robinson-family/#marty) follows a Hill Street directory entry across two 1950 census pages. Oscar and Emma are his likely parents.
 
 The [Robinson and McMeel branch](https://explodingunicorn.github.io/robinson-family/#robinson) connects Thomas to his paternal grandparents. [Tenth Street in 1950](https://explodingunicorn.github.io/robinson-family/#tenth) shows Jim and Jack with their parents. [The 1920 and 1930 census excerpts](https://explodingunicorn.github.io/robinson-family/#scotland) show Alice as John McMeel’s daughter and trace three birthplaces to Scotland. Margaret is recorded as John’s wife and is Alice’s likely mother. Hoffman remains a proposed birth surname. [Jim’s profile](https://explodingunicorn.github.io/robinson-family/#jim) pairs his [2012 obituary](https://www.newcomeralbany.com/obituaries/james-robinson-1) with [his brother’s 2024 obituary](https://www.tributearchive.com/obituaries/34179490/john-harry-robinson).
@@ -26,6 +28,7 @@ This project and its history are public. Keep private notes, unverified leads, a
 - [U.S. National Archives, 1950 census](https://1950census.archives.gov/). The viewer includes selected household rows and links to the original pages.
 - [New York State Marriage Index, 1963](https://archive.org/details/New_York_State_Marriage_Index_1963), pages 884, 1036, 1991 and 2261, digitized by Reclaim The Records.
 - [New York State Birth Index, 1910](https://archive.org/details/New_York_State_Birth_Index_1910/page/n265/mode/1up), digitized by Reclaim The Records.
+- Reclaim The Records also digitized the 1954 marriage indexes for [brides](https://archive.org/details/New_York_State_Marriage_Index_1954_Brides/page/n1062/mode/1up) and [grooms](https://archive.org/details/New_York_State_Marriage_Index_1954_Grooms/page/n132/mode/1up) and the [1919 New York birth index](https://archive.org/details/New_York_State_Birth_Index_1919/page/n1676/mode/1up).
 - William F. Reed, The Descendants of Thomas Durfee of Portsmouth, R.I., [volume I](https://archive.org/details/descendantsoftho03reed), 1902, and [volume II](https://archive.org/details/descendantsoftho04reed), 1905. Scans via Internet Archive.
 
 - The winter scene and wreath are AI-generated illustrations. The scene is an imagined view of Troy.
