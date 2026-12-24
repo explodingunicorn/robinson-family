@@ -18,20 +18,18 @@
  <symbol id="tree" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.3"/><rect x="2" y="16" width="6" height="6" rx="1.3"/><rect x="16" y="16" width="6" height="6" rx="1.3"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 3.5a4 4 0 0 1 0 7.3M18 14q4 1 4 6"/></symbol>
  <symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
- <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5m-12 9H2V8h20v9h-4M6 14h12v7H6zm12-3h1"/></symbol>
- <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22C7 17 1 13 1 7.8 1 1 9 0 12 6c3-6 11-5 11 1.8C23 13 17 17 12 22Z"/></symbol>
 </svg>
 <header>
- <a class="brand" href="#family"><span class="seal" aria-hidden="true">R</span>Family Archive</a>
+ <a class="brand" href="#family"><span class="seal" aria-hidden="true">R</span>Family archive</a>
  <nav aria-label="Explore the archive">
-  <a href="#family"><svg><use href="#tree"/></svg>Family Tree</a>
+  <a href="#family"><svg><use href="#tree"/></svg>Family tree</a>
   <a href="#directory"><svg><use href="#people"/></svg>People</a>
+  <a href="#stories"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 11h8M8 15h4"/></svg>Stories</a>
   <a href="#records"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg>Records</a>
   <a href="#troy"><svg><use href="#place"/></svg>Troy</a>
  </nav>
- <button class="letter"><svg><use href="#mail"/></svg>Christmas Letter</button>
 </header>
 <main>
  <div class="hero">
@@ -40,20 +38,29 @@
   <div class="script">Troy, New York</div>
  </div>
  <section id="family" aria-label="Family tree">
-  <div class="overview"><div><h2>Our family tree</h2><div id="stats"></div></div><div class="actions"><button id="expand">Expand all</button><button id="printTree"><svg><use href="#print"/></svg>Print tree</button></div></div>
+  <div class="overview"><div><h2>Family tree</h2><div id="stats"></div></div><div class="actions"><button id="expand">Expand all</button><button id="printTree"><svg><use href="#print"/></svg>Print guide</button></div></div>
   <div id="routes" aria-label="Choose a family line"></div>
-  <p class="guide">Select a name for its records. Use the arrows to trace earlier generations. The oldest lines follow published genealogies.</p>
+  <p class="guide">Choose a name to see the records. The arrows show earlier generations.</p>
   <div id="forest"></div>
-  <p class="method">The generations are counted from Thomas and Jewel. Earlier branches follow published family histories and indexed records. Select a name to see the evidence and any disagreements.</p>
   <div class="features"></div>
   <div id="paper"></div>
  </section>
- <section id="records" hidden aria-label="Records">
+ <section id="stories" hidden aria-label="Family stories">
+  <h2>Two families in Troy</h2>
+  <div id="comparisons"></div>
   <div id="timeline"></div>
-  <div class="tools"><h2>Family records</h2><select id="filter" aria-label="Filter records"><option value="all">All records</option><option value="scan">Original pages</option><option value="leads">Research leads</option><option value="norwegian">Norwegian records</option><option value="Marriage index">Marriage index</option><option value="City directory">City directories</option><option value="Census">U.S. census</option><option value="Family history">Family history</option><option value="Compiled profile">Compiled profiles</option><option value="other">Births, burials &amp; notices</option></select></div>
-  <p class="method">Select a page to enlarge it and meet the people it connects. The census and Norwegian extracts show the relevant rows. Open a source for the full sheet. FamilySearch profiles are collaborative summaries. Their underlying records have not all been verified.</p>
-  <p class="method" id="leadIntro" hidden>Could Samuel B. Wishart and Maude G. Horton be <button data-id="15">Dorothy Slick’s</button> parents? Was the man who died in Syracuse the same <button data-id="14">Maxwell Slick</button> who lived in Troy? These records give us clues. Both questions remain open.</p>
+ </section>
+ <section id="records" hidden aria-label="Records">
+  <div class="tools"><h2>Family records</h2>
+   <div class="filters">
+    <input id="recordSearch" type="search" placeholder="Name, year or place" aria-label="Search records by name, year or place">
+    <select id="side" aria-label="Family side"><option value="all">Both sides</option><option value="2">Thomas’s side</option><option value="3">Jewel’s side</option></select>
+    <select id="filter" aria-label="Filter records"><option value="all">All record types</option><option value="scan">Scans</option><option value="leads">Research leads</option><option value="norwegian">Norwegian records</option><option value="Marriage index">Marriage index</option><option value="City directory">City directories</option><option value="Census">U.S. census</option><option value="Family history">Family histories</option><option value="Compiled profile">FamilySearch profiles</option><option value="other">Other records</option></select></div>
+  </div>
+  <p id="recordCount" role="status"></p>
+  <p class="method" id="leadIntro" hidden>Two questions remain open. Who were <button data-id="15">Dorothy Slick’s</button> parents? Was <button data-id="14">Maxwell Slick</button> of Troy the same man who died in Syracuse?</p>
   <div id="library"></div>
+  <p class="method">Scans show the rows that mention the family. Follow the source link for the whole page. FamilySearch profiles combine other researchers’ work. Some links still need an original record.</p>
  </section>
  <section id="directory" hidden aria-label="People">
   <div class="tools"><h2>Family members</h2><input id="search" type="search" placeholder="Search names or places" aria-label="Search names or places"></div>
@@ -61,34 +68,22 @@
  </section>
  <section id="troy" hidden aria-label="Our hometown">
   <article>
-   <div class="eyebrow">December 23, 1823</div>
-   <h2>A Christmas story from Troy</h2>
-   <p>Two days before Christmas, readers of the <em>Troy Sentinel</em> opened their newspaper to find a poem with no author’s name. It began, “’Twas the night before Christmas…”</p>
-   <p>That was the first time <em>A Visit from St. Nicholas</em> appeared in print. A century and a half later, the same city on the Hudson would welcome two March babies, Thomas and Jewel.</p>
-   <p>What was Christmas like on your street in Troy, Mom and Dad?</p>
+   <div class="eyebrow">Both sides · December 23, 1823</div>
+   <h2>Christmas in the <em>Troy Sentinel</em></h2>
+   <p>The <em>Troy Sentinel</em> printed a poem without naming its author. The first line was “’Twas the night before Christmas…”</p>
+   <p>It was the first printing of <em>A Visit from St. Nicholas</em>. The newspaper came out in the same city where Thomas and Jewel were born, two years and nine days apart.</p>
    <a href="https://nysl.nysed.gov/nysnp/history" target="_blank" rel="noopener">New York State Library ↗</a>
   </article>
   <figure>
    <button id="openMap" aria-label="Enlarge the 1881 map of Troy"><img src="assets/troy-1881.jpg" alt="Bird’s-eye view of Troy along the Hudson River in 1881"><span>＋ Explore map</span></button>
-   <figcaption>Beck &amp; Pauli, <em>Troy, N.Y.</em>, 1881. <a href="https://www.loc.gov/item/75694855/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division ↗</a></figcaption>
+   <figcaption>Both sides · Beck &amp; Pauli, <em>Troy, N.Y.</em>, 1881. <a href="https://www.loc.gov/item/75694855/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division ↗</a></figcaption>
   </figure>
  </section>
  <noscript>Please enable JavaScript to explore the family tree.</noscript>
 </main>
-<footer><span>Made with <svg aria-label="love"><use href="#heart"/></svg> for Mom &amp; Dad</span></footer>
+<footer><span>Thomas &amp; Jewel Robinson · Troy, New York</span></footer>
 <dialog id="detail" aria-labelledby="name">
- <button class="close" aria-label="Close profile"><svg><use href="#close"/></svg></button><div id="profile"></div>
-</dialog>
-<dialog id="letter" aria-labelledby="dear">
- <button class="close" aria-label="Close letter"><svg><use href="#close"/></svg></button>
- <div class="eyebrow"><i></i>Christmas 2026<i></i></div>
- <h2 class="script" id="dear">Dear Mom &amp; Dad,</h2>
- <p>I love that if you turn the calendar to March, you can find both of your birthdays just nine days apart. And if you go back to the very beginning of each of your stories, you end up in the same place. Troy, New York.</p>
- <p>There’s a page from 1950 where Brenda is four years old. Across town in another census book, Judy is four, too. The census taker ran out of room, so you have to turn the page to find her.</p>
- <p>Seeing your mothers as little girls made me wonder what Christmas was like in their houses, and what each of you remembers about your own. Whose kitchen did everyone end up in? Who told the funniest stories?</p>
- <p>My favorite part of this gift will be sitting down with you and hearing the answers.</p>
- <p>Thank you for giving me a place in this family. I love you both.</p>
- <div class="script sign">Merry Christmas <svg><use href="#heart"/></svg></div>
+ <div class="detail-bar"><button class="back" hidden>← Back</button><button class="close" aria-label="Close details"><svg><use href="#close"/></svg></button></div><div id="profile"></div>
 </dialog>
 <dialog id="map" aria-label="Map of Troy in 1881">
  <button class="close" aria-label="Close map"><svg><use href="#close"/></svg></button>

@@ -23,7 +23,6 @@
 .node{border:1px solid #dbcdb5;background:#fffefa;border-radius:10px;justify-content:space-between;box-shadow:0 3px 7px #69430c08;position:relative}
 .node:hover{border-color:#b1976f}
 .node.root{background:#edf1e6;border-color:#bfcbae}
-.trunk:nth-child(2) .root{background:#f6ebe4;border-color:#dec1ae}
 .identity{padding:11px 16px;min-height:70px;text-align:left;gap:16px;flex:1;align-self:stretch}
 .identity strong{font-size:23px}
 .identity small{margin:3px 0 0}
@@ -72,7 +71,7 @@
 .cite img{width:80px;height:60px;object-fit:cover;border-radius:4px}
 .cite small{font-size:12px;margin-top:3px}
 .cite:hover,.identity:hover,.chain button:hover{color:var(--wine)}
-.back{position:absolute;left:25px;top:14px;padding:7px 8px}
+.back{padding:7px 8px;min-height:44px}
 .chain{margin:16px 0;color:#827052;font-size:14px}
 .chain button{color:#53614a;text-decoration:underline;text-underline-offset:3px;line-height:1.8}
 .scan{margin:20px 0 0;max-height:49dvh;overflow:auto;border-radius:6px;background:#e8dfca}
@@ -136,7 +135,7 @@
  .view{min-width:44px}
  .collection,#library{grid-template-columns:1fr}
  .features .tools{gap:6px}
- .features a{white-space:nowrap;font-size:13px}
+ .features .tools a{white-space:nowrap;font-size:13px}
  #detail{padding:51px 18px 20px}
  #profile h2{font-size:32px}
  .vitals{font-size:14px}
@@ -181,3 +180,136 @@
  .voyage img{display:block;width:100%}
  .voyage figcaption{font-size:12px;line-height:1.4;margin-top:4px}
 }
+
+/* The two sides use the same colors as Thomas and Jewel in the tree. */
+.side,.story-date,.teasers a>span,.kind,.read{font:650 12px/1.4 DM,sans-serif;letter-spacing:.015em}
+.side{display:inline-block;border-radius:5px;padding:4px 9px;white-space:nowrap;background:#eee5cd;color:#604a1c}
+.side-2{background:#e4ecda;color:#2b5139}
+.side-3{background:#f5e3db;color:#80352a}
+.branch-3 .root{background:#f6ebe4;border-color:#dec1ae}
+.chain b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+#profile .eyebrow{flex-wrap:wrap;gap:10px}
+#profile .side{text-transform:none}
+.cite .side{display:table;margin:0 0 5px;font-size:11px;padding:2px 6px}
+.cite>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.credit{margin:16px 0 8px}
+#profile>.vitals{color:#68593d}
+#detail{scrollbar-gutter:stable}
+#detail .close{border:1px solid #ded4c1}
+#profile h2{overflow-wrap:anywhere}
+#profile .chain{margin:12px 0}
+#profile .relative{min-height:46px}
+#profile .relative small{max-width:49%}
+#stories{max-width:1110px}
+#stories>h2{margin-bottom:24px}
+#comparisons article,.teasers a{border-top:1px solid #cebd9d;padding:22px 0 36px;scroll-margin-top:18px}
+.story-date,.teasers a>span{color:var(--wine);letter-spacing:.1em;text-transform:uppercase}
+#comparisons h2{margin:8px 0;font-size:33px}
+#comparisons p{max-width:77ch;margin:10px 0 18px}
+.compare,.teasers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#weddings .compare{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compare button{padding:20px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #dbceb6;border-radius:10px;background:#fffdf8}
+.compare strong{font-size:25px;margin:12px 0 15px}
+.paper-strip{display:grid;place-items:center;width:100%;background:#f3eee4;border-radius:4px;overflow:hidden;margin-top:auto}
+.paper-strip img{width:100%;height:128px;object-fit:contain}
+#weddings .paper-strip img{height:74px}
+.compare small{margin:12px 0;line-height:1.55;font-size:14px;min-height:3.1em}
+.read{font-size:14px;color:var(--wine)}
+.compare button:hover,.teasers a:hover{border-color:var(--wine)}
+.compare button:hover .read,.teasers a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.teasers a{display:block;text-decoration:none;color:var(--ink);padding:16px 0 8px}
+.teasers strong{font-size:26px;margin:7px 0}
+.teasers small{font-size:15px;line-height:1.55;font-weight:400}
+#timeline{margin-top:22px}
+.epochs{margin-top:24px}
+.epochs button>span{font-size:13px}
+#records .tools{gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.filters select{min-height:44px;max-width:100%}
+#recordCount{font-size:14px;color:var(--muted);margin:0 0 18px}
+.empty{grid-column:1/-1;padding:25px 0}
+.empty button{color:var(--wine);font-weight:600;text-decoration:underline}
+.record .text{width:100%;flex:1;display:flex;align-items:center;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:16px 18px 20px}
+.record .kind{color:var(--muted);font-weight:500}
+.record strong,.record small{width:100%;margin:0}
+.record strong{margin-top:4px}
+.record small{line-height:1.45}
+.record .byline{color:var(--ink);font-size:14px}
+.record img{height:126px;object-fit:contain;background:#f0eade}
+.connection{background:#fffdf8;border:1px solid #dbceb6;border-radius:9px;margin:18px 0 16px}
+.connection summary{text-align:left;position:relative;cursor:pointer;display:block;padding:12px 40px 12px 15px;font-size:15px;font-weight:600}
+.connection summary::-webkit-details-marker{display:none}
+.connection summary:after{position:absolute;content:'+';top:50%;right:16px;transform:translateY(-50%);font-size:20px;font-weight:500}
+.connection[open] summary:after{content:'−'}
+.connection summary small{margin-top:2px;font-weight:450}
+.connection>small{padding:0 15px 12px;margin:0}
+.mini-tree{padding:0 14px 12px}
+.mini-tree ul{margin:0;padding:0;list-style:none}
+.mini-tree ul+ul{margin-top:5px}
+.mini-tree ul ul{padding-left:18px}
+.mini-tree li{position:relative;padding-top:3px}
+.mini-tree ul ul>li:before,.mini-tree ul ul>li:not(:last-child):after{content:'';position:absolute;top:0;left:-11px;border-left:1px solid #bba176;height:21px;width:10px;border-bottom:1px solid #bba176;border-bottom-left-radius:6px}
+.mini-tree ul ul>li:not(:last-child):after{height:100%;border-bottom:none;border-radius:0}
+.twig{padding:7px 10px;min-height:37px;display:flex;align-items:center;gap:4px 12px;width:100%;text-align:left;justify-content:space-between;flex-wrap:wrap;border-radius:5px;font-weight:550;font-size:14px}
+.twig small{margin:0;color:#615d51;font-size:12px}
+.branch-2 .marked{background:#edf1e6}
+.branch-3 .marked{background:#f8eee7}
+.twig:hover span,.twig:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+@media screen{
+ .inner .hero{display:none}
+ main>section{margin-top:32px}
+ #profile section{width:auto}
+}
+@media(max-width:850px){
+ header{justify-content:center}
+ nav{width:100%;justify-content:space-evenly}
+ #weddings .compare{grid-template-columns:1fr}
+ #weddings .paper-strip img{height:auto}
+ .compare small{min-height:0}
+}
+@media(max-width:610px){
+ .compare,.teasers{grid-template-columns:1fr;gap:12px}
+ .filters select{padding:8px 4px;width:100%}
+ nav{gap:0;justify-content:space-between}
+ nav svg{display:none}
+ header a{font-size:13px}
+ #comparisons h2{font-size:29px}
+ .compare button{padding:15px}
+ .compare strong{font-size:23px}
+ .paper-strip img{height:auto}
+ .mini-tree{padding:0 9px 9px}
+ .mini-tree ul ul{padding-left:10px}
+ .mini-tree ul ul>li:before,.mini-tree ul ul>li:not(:last-child):after{left:-7px;width:6px}
+ .twig{gap:1px;padding:7px 8px;line-height:1.35}
+ .twig small{width:100%}
+ #profile .eyebrow{letter-spacing:.1em}
+ #profile .relative{font-size:14px}
+ #profile .relative small{font-size:12px}
+}
+@media(max-width:370px){header a{font-size:12px}}
+#detail{padding-top:0}
+.detail-bar{display:flex;align-items:center;position:sticky;top:0;z-index:2;min-height:50px;background:var(--paper);margin:0 -12px 2px}
+#detail .back,#detail .close{position:static}
+#detail .close{margin-left:auto}
+.connection summary span{display:block}
+.connection summary small{font-size:13px}
+.filters input{font-size:14px;width:215px}
+#recordCount{margin:8px 0 18px}
+#recordCount:empty{display:none}
+#profile .chain b{font-weight:600}
+#profile .twig{overflow-wrap:anywhere}
+#profile .twig small{font-weight:450}
+#profile .twig span{font-size:15px}
+#profile .twig:hover{background:#ede9df}
+#profile .twig:focus-visible{outline-offset:0}
+@media(max-width:900px){
+ #records .tools{display:block}
+ .filters{margin-top:14px}
+}
+@media(max-width:700px){
+ .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);width:100%}
+ .filters input{width:100%;grid-column:1/-1;font-size:16px}
+ .filters select{font-size:14px;min-width:0}
+}
+@media(max-width:610px){.detail-bar{margin:0 -6px}}
+@media(max-width:370px){.filters{grid-template-columns:1fr}}

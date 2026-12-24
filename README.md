@@ -1,6 +1,8 @@
-# The Robinson Family
+# The Robinson family
 
-[Judy’s siblings](https://explodingunicorn.github.io/robinson-family/#siblings) brings together the 1950 household, two Slick weddings four weeks apart, Patrick’s obituary and the family’s recollections. Siblings appear in the family story and search results, outside the ancestor count.
+[Family stories](https://explodingunicorn.github.io/robinson-family/#stories) pairs the 1950 census entries for Brenda and Judy and compares three Troy weddings in 1963. The [records](https://explodingunicorn.github.io/robinson-family/#records) can be searched by name, year or place and filtered by family side. Open a record to trace the family connection back to Thomas or Jewel. Longer branches expand on request.
+
+The [account of Judy’s siblings](https://explodingunicorn.github.io/robinson-family/#siblings) draws on the 1950 household, two Slick weddings four weeks apart, Patrick’s obituary and the family’s recollections. Siblings appear in the family story and search results, outside the ancestor count.
 
 [Judy’s branch](https://explodingunicorn.github.io/robinson-family/#slick) connects two entries for 456 Eighth Street in 1947 to Dorothy’s household in 1950. Maxwell Slick is Judy’s possible father.
 
