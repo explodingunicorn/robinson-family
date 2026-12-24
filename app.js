@@ -1,57 +1,67 @@
 ﻿const $=s=>document.querySelector(s);
 const all=Object.values(people), records=Object.values(sources);
-const scans=records.filter(s=>s.image);
 const generation=p=>p.n==='M'?2:p.child==='M'?3:Math.floor(Math.log2(p.n));
 const levels=Math.max(...all.map(generation));
 const label=p=>p.name+(p.maiden?' · née '+p.maiden:'');
 const first=p=>p.name.split(' ')[0];
-const initials=p=>first(p)[0]+p.name.split(' ').at(-1)[0];
 const role=p=>p.possible?'Possible father':p.likely?(p.n==='MM'||p.n%2?'Likely mother':'Likely father'):({2:'Dad',3:'Mom',4:'Father',5:'Mother',6:'Biological father',7:'Mother',M:'Dad'})[p.n]||(p.n%2?'Mother':'Father');
 const relation=p=>people[p.child]?first(people[p.child])+'’s '+role(p).toLowerCase():role(p);
 const trail=p=>people[p.child]?[...trail(people[p.child]),p]:[p];
-const count=p=>p.parents.reduce((sum,k)=>sum+1+count(people[k]),0);
 const ext=s=>s.url?'<a class="external" href="'+s.url+'" target="_blank" rel="noopener">Open '+(s.type==='Census'?'full census sheet':'source')+' ↗</a>':'';
 const norwegian=[24,25,26,27,48,49,50,51,52,53,54,55];
 const note=p=>p.possible?'Possible father · Directory evidence':p.likely?'Likely parent · Census evidence':p.n===18?'Census evidence':norwegian.includes(p.n)?'Norwegian records':typeof p.n==='number'&&p.n>=166?'Published genealogy':p.profile?'Family history':'Family records';
-const summary=all.length+' people · '+levels+' generations · '+scans.length+' scans';
+const summary=all.length+' people in '+levels+' generations';
 $('#stats').textContent=summary;
 
 const paths=[
  ['All branches',[]],['Hyde & Durfee',[2,5,10,20,41,83,167,334,668,1336,2672,5344]],
  ['Roberson',[2,5,10,21,42,84]],['Davenport',[2,5,11,22]],['Slick',[3,7,14,15]],['Gundersen',[3,6,12,24,25,48,49,50,51]],['Olsen',[3,6,13,26,27,52,53,54,55]],['Robinson & McMeel',[2,4,8,9,16,17,18,19]],['Gilbert',[3,'M','MF','MM']]
 ];
-let selected=0;
+const chevron='<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>';
+const forward='<svg class="forward" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 5 12.5 10 7.5 15"/></svg>';
 function node(p,depth,path){
  const root=depth===0;
- const open=path.length?path.includes(p.n):depth<2;
- const more=count(p);
+ const open=path.length>0||depth<2;
+ const parents=p.parents.filter(k=>!path.length||path.includes(k));
  const end=p.laterName?'Later '+p.laterName:p.dates;
- return '<li><div class="node '+(root?'root':'')+'">'+
- '<button class="identity" data-id="'+p.n+'">'+
- (root?'<span class="seal" aria-hidden="true">'+initials(p)+'</span>':'')+
- '<span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(root?p.dates:role(p)+(end?' · '+end:''))+'</small></span></button>'+
- (more?'<button class="fold" aria-expanded="'+open+'" aria-label="Ancestors of '+p.name+'"><span>'+more+' ancestor'+(more===1?'':'s')+'</span><b aria-hidden="true">⌄</b></button>':'<button class="view" data-id="'+p.n+'" aria-label="View '+p.name+'">›</button>')+
- '</div>'+(more?'<ul '+(open?'':'hidden')+'>'+p.parents.filter(k=>!path.length||path.includes(k)).map(k=>node(people[k],depth+1,path)).join('')+'</ul>':'')+'</li>';
+ const caption=[p.maiden?'née '+p.maiden:'',root?'':role(p),root?p.dates:end].filter(Boolean).join(' · ');
+ const id='ancestors-'+p.n;
+ const toggle='<button class="fold" aria-controls="'+id+'" aria-expanded="'+open+'" aria-label="Ancestors of '+p.name+'">'+
+  '<span class="disc">'+chevron+'</span></button>';
+ return '<li><div class="node'+(root?' root':'')+'">'+
+  '<button class="identity" data-id="'+p.n+'"><span><strong>'+p.name+'</strong><small>'+caption+'</small></span>'+
+  (parents.length?'':forward)+'</button>'+(parents.length?toggle:'')+'</div>'+
+  (parents.length?'<ul id="'+id+'"'+(open?'':' hidden')+'>'+parents.map(k=>node(people[k],depth+1,path)).join('')+'</ul>':'')+'</li>';
 }
+const routes=$('#routes');
+routes.add(new Option(paths[0][0],'0'));
+for(const id of [2,3]){
+ const group=document.createElement('optgroup');
+ group.label=first(people[id])+'’s side';
+ paths.forEach(([title,path],i)=>{if(path[0]===id)group.append(new Option(title,String(i)))});
+ routes.append(group);
+}
+routes.onchange=()=>{
+ if(location.hash==='#robinson')history.replaceState(null,'','#family');
+ forest(Number(routes.value));
+};
 function forest(index){
- selected=index;
+ routes.value=String(index);
  const path=paths[index][1];
- $('#routes').innerHTML=paths.map(([title],i)=>'<button data-path="'+i+'" aria-pressed="'+(index===i)+'">'+title+'</button>').join('');
  $('#forest').classList.toggle('line',!!index);
  $('#forest').innerHTML=(index?[path[0]]:[2,3]).map(k=>'<div class="trunk branch-'+k+'"><ul>'+node(people[k],0,path)+'</ul></div>').join('');
- $('#expand').hidden=!!index;
  syncExpand();
 }
 function syncExpand(){
  $('#expand').textContent=$('#forest .fold[aria-expanded=false]')?'Expand all':'Collapse all';
 }
 function fold(button,open){
- button.setAttribute('aria-expanded',open);
- button.parentElement.nextElementSibling.hidden=!open;
+ button.setAttribute('aria-expanded',String(open));
+ document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
 }
 $('#expand').onclick=()=>{
- const open=$('#expand').textContent==='Expand all';
- document.querySelectorAll('.fold').forEach(b=>fold(b,open||b.closest('.root')!==null));
+ const open=!!$('#forest .fold[aria-expanded=false]');
+ document.querySelectorAll('#forest .fold').forEach(b=>fold(b,open));
  syncExpand();
 };
 forest(0);
@@ -131,7 +141,7 @@ const recordType=s=>(s.lead?'Research lead · ':'')+s.type;
 function recordCard(s){
  const {side,context}=connections[s.key];
  return '<button class="record" data-doc="'+s.key+'">'+(s.image?'<img loading="lazy" alt="" src="records/'+s.image+'.jpg">':'')+
- '<span class="text">'+badge(side)+'<span class="kind">'+recordType(s)+'</span><strong>'+s.title+'</strong><small class="byline">'+context+'</small><small>'+period(s)+'</small></span></button>';
+ '<span class="text">'+badge(side)+'<span class="kind">'+recordType(s)+'</span><strong>'+s.title+'</strong><small class="byline">'+context+'</small><small class="when">'+period(s)+'</small></span>'+forward+'</button>';
 }
 const stories=[
  {id:'census',year:'1950',title:'Brenda and Judy were both four',body:'In one Troy census district, Brenda’s name sits just below her brother Herbert’s. Across town, the clerk ran out of lines halfway through Judy’s family. Her name is on the next sheet.',rows:[
@@ -145,7 +155,7 @@ const stories=[
  ]}
 ];
 $('.features').innerHTML='<div class="tools"><h2>Family stories</h2><a href="#stories">All stories →</a></div><div class="teasers">'+stories.map(t=>
- '<a href="#'+t.id+'"><span>'+t.year+' · Both sides</span><strong>'+t.title+' ↗</strong><small>'+t.body+'</small></a>').join('')+'</div>';
+ '<a href="#'+t.id+'"><span>'+t.year+' · Both sides</span><strong>'+t.title+'</strong><small>'+t.body+'</small></a>').join('')+'</div>';
 $('#comparisons').innerHTML=stories.map(t=>'<article id="'+t.id+'"><div class="story-date">'+t.year+' · Both sides</div><h2>'+t.title+'</h2><p>'+t.body+'</p><div class="compare">'+t.rows.map(([key,title,body])=>
  '<button data-doc="'+key+'">'+badge(connections[key].side)+'<strong>'+title+'</strong><span class="paper-strip"><img src="records/'+sources[key].image+'.jpg" alt=""></span><small>'+body+'</small><span class="read">View record →</span></button>').join('')+'</div></article>').join('');
 function library(){
@@ -189,12 +199,23 @@ function search(){
  const q=$('#search').value.trim().toLowerCase();
  const siblingMatches=q.length>=3?people[7].siblings.flatMap(group=>group.names).filter(n=>n.toLowerCase().replace('…','').includes(q)||n.startsWith('Angeli')&&'angeli hansen'.includes(q)):[];
  const results=all.filter(p=>[p.name,p.laterName,...(p.aliases||[]),p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert Martin J. Gilbert Martin J Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===17?'Mary M. Dorgan Mary Dorgan':p.n===16?'Harry Robinson Sr. Henry Robinson Harry J. Robinson Sr.':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
- $('.results').innerHTML=(siblingMatches.length?'<button data-id="7"><span class="seal" aria-hidden="true">JS</span><span><strong>Judy’s siblings</strong><small>'+siblingMatches.join(' · ')+'</small></span><b>›</b></button>':'')+results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
- '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.laterName?'Later '+p.laterName:p.possible||p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
+ const surname=p=>p.name.replace(/ Jr\.| Sr\./g,'').split(' ').at(-1);
+ const groups=new Map();
+ for(const p of results.sort((a,b)=>surname(a).localeCompare(surname(b))||a.name.localeCompare(b.name))){
+  const letter=surname(p)[0];
+  if(!groups.has(letter))groups.set(letter,[]);
+  groups.get(letter).push(p);
+ }
+ const entry=(id,name,detail)=>'<button data-id="'+id+'"><span><strong>'+name+'</strong><small>'+detail+'</small></span>'+forward+'</button>';
+ const siblings=siblingMatches.length?entry(7,'Judy’s siblings',siblingMatches.join(' · ')):'';
+ const directory=[...groups].map(([letter,members])=>'<div class="letter-group"><h3>'+letter+'</h3><div>'+
+  members.map(p=>entry(p.n,p.name,[p.maiden?'née '+p.maiden:'',p.laterName?'Later '+p.laterName:p.dates,people[p.child]?kinship(p):''].filter(Boolean).join(' · '))).join('')+
+  '</div></div>').join('');
+ $('.results').innerHTML=siblings+directory||'<p role="status">No matches. Try another name or town.</p>';
 }
 $('#search').oninput=search;
-const relative=(p,how)=>'<button class="relative" data-id="'+p.n+'"><span>'+p.name+'</span><small>'+how+' <b>›</b></small></button>';
-const cite=s=>'<button class="cite" data-doc="'+s.key+'">'+(s.image?'<img src="records/'+s.image+'.jpg" alt="">':'')+'<span>'+badge(connections[s.key].side)+s.title+'<small>'+s.credit+'</small></span><b>›</b></button>';
+const relative=(p,how)=>'<button class="relative" data-id="'+p.n+'"><span>'+p.name+'</span><small>'+how+'</small>'+forward+'</button>';
+const cite=s=>'<button class="cite" data-doc="'+s.key+'">'+(s.image?'<img src="records/'+s.image+'.jpg" alt="">':'')+'<span>'+badge(connections[s.key].side)+s.title+'<small>'+s.credit+'</small></span>'+forward+'</button>';
 function profile(p){
  const line=trail(p);
  const lead=p.lead?'<aside class="research"><h3>Research lead</h3><strong>'+p.lead.title+'</strong><p>'+p.lead.text+'</p>'+p.lead.refs.map(k=>cite(sources[k])).join('')+'</aside>':'';
@@ -285,10 +306,6 @@ document.addEventListener('click',e=>{
  }
  else if(b.dataset.id)inspect(people[b.dataset.id]);
  else if(b.dataset.doc)inspect(sources[b.dataset.doc]);
- else if(b.dataset.path){
-  if(location.hash==='#robinson')history.replaceState(null,'','#family');
-  forest(+b.dataset.path);
- }
  else if(b.matches('.back')){historyStack.pop();inspect(historyStack.at(-1).item,true)}
  else if(b.matches('.fold')){fold(b,b.getAttribute('aria-expanded')!=='true');syncExpand()}
  else if(b.matches('.scan button'))magnify(b,e);
