@@ -78,6 +78,7 @@ const chapters=[
  ['1950','Two girls in Troy','slick2','Brenda and Judith were both four. The last line of one household sits on the next sheet.'],
  ['1960','Rolf takes flight','county','Rolf earned his pilot’s license and went on to help develop the airport in Poestenkill.'],
  ['1963','Two Troy weddings','james63','Judy and Marty married in February. Jim and Brenda followed in October.'],
+ ['1966','Three records, one address','aliceRest','Sixteen years after the census, Alice’s cemetery entry still gives the same Tenth Street address as John’s and Margaret’s.'],
  ['2012–24','The brothers from Troy','jimob','The family remembered Jack. His obituary and Jim’s both name Harry Robinson and Alyce McMeel as their parents.']
 ];
 $('#timeline').innerHTML='<h2>Through the years</h2><div class="epochs">'+chapters.map(([year,title,key,body])=>
@@ -88,7 +89,7 @@ $('#filter').onchange=()=>{
 };
 function search(){
  const q=$('#search').value.trim().toLowerCase();
- const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice Robinson Alice McMeel':p.n===19?'Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
+ const results=all.filter(p=>[p.name,p.maiden,p.place,p.dates,p.n===7?'Judith A. Slick Judith Slick':p.n==='M'?'Martin Gilbert':p.n===4?'Jim James J. Robinson Sr.':p.n===9?'Alyce McMeel Alyce Mc Meel Alice R. Robinson Alice Robinson Alice McMeel':p.n===19?'Margaret A. McMeel Margaret Hoffman':p.n===18?'John J. McMeel':p.n===6?'Gunderson':p.n===10?'Franklyn':''].join(' ').toLowerCase().includes(q));
  $('.results').innerHTML=results.sort((a,b)=>a.name.localeCompare(b.name)).map(p=>
  '<button data-id="'+p.n+'"><span class="seal" aria-hidden="true">'+initials(p)+'</span><span><strong>'+p.name+'</strong><small>'+(p.maiden?'née '+p.maiden+' · ':'')+(p.likely?relation(p):p.dates||relation(p))+'</small></span><b>›</b></button>').join('')||'<p role="status">No matches. Try another name or town.</p>';
 }
@@ -110,7 +111,7 @@ function documentPage(s){
  return '<div class="eyebrow">'+s.type+'</div><h2 id="name" tabindex="-1">'+s.title+'</h2><div class="vitals">'+s.credit+'</div>'+
  (s.image?'<div class="scan"><button aria-pressed="false" aria-label="Zoom document"><img src="records/'+s.image+'.jpg" alt="'+s.title+'"></button></div><small>Select the scan to zoom. Scroll to read the enlarged image.'+(s.type==='Marriage index'?' The heading and entry are shown together. Open the source for the complete page.':'')+'</small>':'')+
  (s.key==='jim50'?'<h3>Line 13 · Where were Alice’s parents born?</h3><div class="scan"><button aria-pressed="false" aria-label="Zoom Alice’s answers"><img src="records/alice-answer.jpg" alt="Father, Scotland. Mother, U.S."></button></div>':'')+
- '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
+ '<p>'+s.note+'</p>'+ext(s)+(s.index?' <a class="external" href="'+s.index+'" target="_blank" rel="noopener">Read index ↗</a>':'')+(s.pair?'<h3>'+(s.type==='Obituary'?'His brother’s obituary':'Matching page')+'</h3>'+cite(sources[s.pair]):'')+(['aliceRest','johnRest','margaretRest'].includes(s.key)?'<h3>At the same address</h3>'+['aliceRest','johnRest','margaretRest','jim50'].filter(k=>k!==s.key).map(k=>cite(sources[k])).join(''):'')+(s.key==='jim50'?cite(sources.mc20):s.key==='mc20'?cite(sources.jim50):'')+(s.key.endsWith('63')&&s.type==='Marriage index'?'<h3>The other 1963 wedding</h3>'+cite(sources[['judith63','martin63'].includes(s.key)?'james63':'judith63']):'')+'<h3>In this record</h3>'+all.filter(p=>p.refs.includes(s.key)).map(p=>relative(p,p.dates||role(p))).join('');
 }
 const modal=$('#detail'),historyStack=[];
 function inspect(item,back=false){
@@ -154,6 +155,7 @@ function route(){
   library();
  }
  if(location.hash==='#robinson')forest(paths.findIndex(([,ids])=>ids.includes(8)));
+ if(location.hash==='#stmarys')inspect(sources.aliceRest);
  if(location.hash==='#scotland')inspect(sources.mc20);
  if(location.hash==='#tenth')inspect(sources.jim50);
  if(location.hash==='#jim')inspect(people[4]);
@@ -172,7 +174,7 @@ window.addEventListener('popstate',route);
 route();
 document.querySelectorAll('dialog').forEach(d=>{
  d.addEventListener('close',()=>{
-   if(['#scotland','#tenth','#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
+   if(['#stmarys','#scotland','#tenth','#jim','#dorothy','#wedding','#judy'].includes(location.hash)&&!d.open)history.replaceState(null,'','#family');
   });
   d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('click',e=>{
